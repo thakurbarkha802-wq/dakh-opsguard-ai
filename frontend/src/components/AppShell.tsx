@@ -27,7 +27,8 @@ const ROUTE_TITLES: Record<string, string> = {
 
 export function AppShell() {
   const { pathname } = useLocation();
-  const { tickets, globalSearch, setGlobalSearch, auditLog } = useOpsGuard();
+  const { tickets, globalSearch, setGlobalSearch, auditLog, loading, apiError, refreshAll } =
+    useOpsGuard();
   const [showNotifications, setShowNotifications] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -222,7 +223,25 @@ export function AppShell() {
 
         {/* PAGE CONTENT */}
         <main className="flex-1 p-6 overflow-x-hidden">
-          <Outlet />
+          {apiError && (
+            <div className="mb-4 px-4 py-2.5 rounded-sm bg-critical-container/70 border border-critical/50 text-xs text-on-critical-container flex items-center justify-between gap-3">
+              <span>{apiError}</span>
+              <button
+                type="button"
+                onClick={() => void refreshAll()}
+                className="px-2.5 py-1 rounded-xs bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+          {loading && tickets.length === 0 ? (
+            <div className="text-xs text-dark-on-surface-variant py-12 text-center">
+              Loading synthetic demo workspace from SQLite backend...
+            </div>
+          ) : (
+            <Outlet />
+          )}
         </main>
       </div>
     </div>

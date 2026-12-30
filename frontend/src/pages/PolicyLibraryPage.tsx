@@ -56,10 +56,10 @@ export function PolicyLibraryPage() {
 
   const activePage = selectedDoc?.pages[pageIndex] ?? selectedDoc?.pages[0];
 
-  const handleUploadSubmit = (e: React.FormEvent) => {
+  const handleUploadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newName.trim() || !newPassage.trim()) return;
-    addDemoPolicy(newName.trim(), newCategory, newType, newPassage.trim());
+    await addDemoPolicy(newName.trim(), newCategory, newType, newPassage.trim());
     setNewName('');
     setNewPassage('');
     setShowUploadModal(false);

@@ -23,7 +23,10 @@ frontend/dist-ssr/
 .DS_Store
 Thumbs.db
 
-# Logs
+# Logs & Local SQLite DBs
 *.log
 npm-debug.log*
+*.db
+*.sqlite
+*.sqlite3
 frontend/tsconfig.tsbuildinfo

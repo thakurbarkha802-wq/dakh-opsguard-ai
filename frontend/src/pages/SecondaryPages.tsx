@@ -84,7 +84,7 @@ export function AuditHistoryPage() {
         <DemoBadge label="SESSION DEMO LOG" />
       </div>
       <p className="text-sm text-dark-on-surface-variant -mt-3">
-        Records operator sign-offs, overrides, and bulk actions performed in this browser session.
+        Persisted audit trail of operator sign-offs, overrides, priority/department updates, and bulk actions.
       </p>
 
       <div className="rounded-md bg-dark-surface-container-low border border-dark-outline-variant overflow-hidden">
@@ -167,9 +167,9 @@ export function SettingsPage() {
           Status: {healthStatus}
         </div>
         <p className="text-xs text-dark-on-surface-variant">
-          Note: All triage queues, AI explanations, and policy documents currently run on
-          in-memory synthetic demonstration data. Database persistence and live LLM inference are not
-          configured.
+          Note: Tickets, department assignments, policies, and audit logs are persisted in SQLite
+          using synthetic demonstration data. Live AI inference and user authentication are not
+          connected.
         </p>
       </div>
     </div>

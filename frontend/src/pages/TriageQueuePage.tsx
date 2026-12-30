@@ -24,8 +24,16 @@ const PRIORITY_RANK: Record<Priority, number> = {
 };
 
 export function TriageQueuePage() {
-  const { tickets, globalSearch, updateTicketStatus, bulkAssignDepartment, runSimulatedTriage } =
-    useOpsGuard();
+  const {
+    tickets,
+    departments: departmentRecords,
+    globalSearch,
+    updateTicketStatus,
+    updateTicketPriority,
+    assignTicketDepartment,
+    bulkAssignDepartment,
+    runSimulatedTriage,
+  } = useOpsGuard();
 
   const [selectedTicketId, setSelectedTicketId] = useState<string>(tickets[0]?.id ?? 'OPS-4821');
   const [drawerOpen, setDrawerOpen] = useState(true);
@@ -44,7 +52,10 @@ export function TriageQueuePage() {
     setTimeout(() => setToast(null), 3200);
   };
 
-  const departments = Array.from(new Set(tickets.map((t) => t.department)));
+  const departments =
+    departmentRecords.length > 0
+      ? departmentRecords.map((d) => d.name)
+      : Array.from(new Set(tickets.map((t) => t.department)));
   const statuses = Array.from(new Set(tickets.map((t) => t.status)));
 
   const filteredTickets = useMemo(() => {
@@ -118,7 +129,14 @@ export function TriageQueuePage() {
           </div>
           <button
             type="button"
-            onClick={() => notify(runSimulatedTriage())}
+            onClick={async () => {
+              try {
+                const msg = await runSimulatedTriage();
+                notify(msg);
+              } catch (err) {
+                notify(err instanceof Error ? err.message : 'Failed to run triage.');
+              }
+            }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-electric-violet text-on-electric-violet text-xs font-medium hover:bg-electric-violet/90 transition-colors"
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -466,16 +484,51 @@ export function TriageQueuePage() {
               </p>
               <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
                 <div>
-                  <div className="text-[11px] text-dark-on-surface-variant">Recommended Priority</div>
-                  <div className="font-medium text-on-critical-container mt-0.5">
-                    {selectedTicket.priority}
-                  </div>
+                  <label className="block text-[11px] text-dark-on-surface-variant mb-1">
+                    Priority (Persisted)
+                  </label>
+                  <select
+                    value={selectedTicket.priority}
+                    onChange={async (e) => {
+                      const nextPriority = e.target.value as Priority;
+                      try {
+                        await updateTicketPriority(selectedTicket.id, nextPriority);
+                        notify(`Updated ${selectedTicket.id} priority to ${nextPriority}.`);
+                      } catch (err) {
+                        notify(err instanceof Error ? err.message : 'Failed to update priority.');
+                      }
+                    }}
+                    className="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded-xs px-2 py-1 text-xs text-dark-on-surface"
+                  >
+                    <option value="Critical">Critical</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
                 </div>
                 <div>
-                  <div className="text-[11px] text-dark-on-surface-variant">Suggested Dept</div>
-                  <div className="font-medium text-dark-on-surface mt-0.5">
-                    {selectedTicket.department}
-                  </div>
+                  <label className="block text-[11px] text-dark-on-surface-variant mb-1">
+                    Department (Persisted)
+                  </label>
+                  <select
+                    value={selectedTicket.department}
+                    onChange={async (e) => {
+                      const nextDept = e.target.value;
+                      try {
+                        await assignTicketDepartment(selectedTicket.id, nextDept);
+                        notify(`Assigned ${selectedTicket.id} to ${nextDept}.`);
+                      } catch (err) {
+                        notify(err instanceof Error ? err.message : 'Failed to assign department.');
+                      }
+                    }}
+                    className="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded-xs px-2 py-1 text-xs text-dark-on-surface"
+                  >
+                    {departments.map((d) => (
+                      <option key={d} value={d}>
+                        {d}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
             </div>
@@ -523,14 +576,18 @@ export function TriageQueuePage() {
             <div className="flex items-center gap-2 pt-1">
               <button
                 type="button"
-                onClick={() => {
-                  updateTicketStatus(
-                    selectedTicket.id,
-                    'Approved & Routed',
-                    `Approved from Triage Queue to ${selectedTicket.department}`,
-                    'Approved & Routed'
-                  );
-                  notify(`Approved & routed ${selectedTicket.id} (Demo).`);
+                onClick={async () => {
+                  try {
+                    await updateTicketStatus(
+                      selectedTicket.id,
+                      'Approved & Routed',
+                      `Approved from Triage Queue to ${selectedTicket.department}`,
+                      'Approved & Routed'
+                    );
+                    notify(`Approved & routed ${selectedTicket.id}.`);
+                  } catch (err) {
+                    notify(err instanceof Error ? err.message : 'Failed to approve ticket.');
+                  }
                 }}
                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-electric-violet text-on-electric-violet text-xs font-medium hover:bg-electric-violet/90"
               >
@@ -539,14 +596,18 @@ export function TriageQueuePage() {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  updateTicketStatus(
-                    selectedTicket.id,
-                    'Info Requested',
-                    'Requested missing HAR/evidence from student',
-                    'Info Requested'
-                  );
-                  notify(`Info request logged for ${selectedTicket.id} (Demo).`);
+                onClick={async () => {
+                  try {
+                    await updateTicketStatus(
+                      selectedTicket.id,
+                      'Info Requested',
+                      'Requested missing HAR/evidence from student',
+                      'Info Requested'
+                    );
+                    notify(`Info request logged for ${selectedTicket.id}.`);
+                  } catch (err) {
+                    notify(err instanceof Error ? err.message : 'Failed to request info.');
+                  }
                 }}
                 className="px-3.5 py-2 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-xs font-medium text-dark-on-surface hover:bg-dark-surface-container-high"
               >
@@ -588,11 +649,15 @@ export function TriageQueuePage() {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  bulkAssignDepartment(checkedIds, bulkDepartment);
-                  notify(`Assigned ${checkedIds.length} ticket(s) to ${bulkDepartment}.`);
-                  setCheckedIds([]);
-                  setShowBulkModal(false);
+                onClick={async () => {
+                  try {
+                    await bulkAssignDepartment(checkedIds, bulkDepartment);
+                    notify(`Assigned ${checkedIds.length} ticket(s) to ${bulkDepartment}.`);
+                    setCheckedIds([]);
+                    setShowBulkModal(false);
+                  } catch (err) {
+                    notify(err instanceof Error ? err.message : 'Bulk assignment failed.');
+                  }
                 }}
                 className="px-4 py-1.5 rounded-sm bg-electric-violet text-on-electric-violet text-xs font-medium"
               >

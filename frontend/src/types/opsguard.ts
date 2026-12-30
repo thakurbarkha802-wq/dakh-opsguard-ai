@@ -23,6 +23,13 @@ export interface PolicyReference {
   excerpt: string;
 }
 
+export interface Department {
+  id: number;
+  name: string;
+  activeQueueCount: number;
+  color: string;
+}
+
 export interface Ticket {
   id: string;
   title: string;
@@ -40,7 +47,7 @@ export interface Ticket {
   studentId: string;
   cohort: string;
   submittedVia: string;
-  attachment?: string;
+  attachment?: string | null;
   aiClassification: string;
   aiSummary: string;
   riskExplanation: string;
@@ -52,7 +59,7 @@ export interface Ticket {
   alternativeClassification: string;
   suggestedResolution: string;
   suggestedNextSteps: string[];
-  humanReviewNote?: string;
+  humanReviewNote?: string | null;
   policyRefs: PolicyReference[];
   workspaceTag: string;
 }
@@ -83,7 +90,7 @@ export interface AuditEntry {
   id: string;
   timestamp: string;
   ticketId: string;
-  action: 'Approved & Routed' | 'Overridden' | 'Info Requested' | 'Bulk Assigned' | 'AI Triage Run';
+  action: string;
   actor: string;
   details: string;
 }

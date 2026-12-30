@@ -375,15 +375,19 @@ export function AiIntelligencePage() {
 
             <button
               type="button"
-              onClick={() => {
-                updateTicketStatus(
-                  selectedTicket.id,
-                  'Approved & Routed',
-                  reviewerNotes || `Approved AI recommendation for ${selectedTicket.department}`,
-                  'Approved & Routed'
-                );
-                setReviewerNotes('');
-                notify(`Approved recommendation for ${selectedTicket.id} and logged to Audit History.`);
+              onClick={async () => {
+                try {
+                  await updateTicketStatus(
+                    selectedTicket.id,
+                    'Approved & Routed',
+                    reviewerNotes || `Approved AI recommendation for ${selectedTicket.department}`,
+                    'Approved & Routed'
+                  );
+                  setReviewerNotes('');
+                  notify(`Approved recommendation for ${selectedTicket.id} and logged to Audit History.`);
+                } catch (err) {
+                  notify(err instanceof Error ? err.message : 'Failed to approve recommendation.');
+                }
               }}
               className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-electric-violet text-on-electric-violet text-xs font-medium hover:bg-electric-violet/90"
             >
@@ -394,15 +398,19 @@ export function AiIntelligencePage() {
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => {
-                  updateTicketStatus(
-                    selectedTicket.id,
-                    'Overridden',
-                    reviewerNotes || 'Manual override by Ops Lead',
-                    'Overridden'
-                  );
-                  setReviewerNotes('');
-                  notify(`Override logged for ${selectedTicket.id}.`);
+                onClick={async () => {
+                  try {
+                    await updateTicketStatus(
+                      selectedTicket.id,
+                      'Overridden',
+                      reviewerNotes || 'Manual override by Ops Lead',
+                      'Overridden'
+                    );
+                    setReviewerNotes('');
+                    notify(`Override logged for ${selectedTicket.id}.`);
+                  } catch (err) {
+                    notify(err instanceof Error ? err.message : 'Failed to override.');
+                  }
                 }}
                 className="px-3 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-xs font-medium text-dark-on-surface hover:bg-dark-surface-container-high"
               >
@@ -410,15 +418,19 @@ export function AiIntelligencePage() {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  updateTicketStatus(
-                    selectedTicket.id,
-                    'Info Requested',
-                    reviewerNotes || 'Requested additional telemetry',
-                    'Info Requested'
-                  );
-                  setReviewerNotes('');
-                  notify(`Info request logged for ${selectedTicket.id}.`);
+                onClick={async () => {
+                  try {
+                    await updateTicketStatus(
+                      selectedTicket.id,
+                      'Info Requested',
+                      reviewerNotes || 'Requested additional telemetry',
+                      'Info Requested'
+                    );
+                    setReviewerNotes('');
+                    notify(`Info request logged for ${selectedTicket.id}.`);
+                  } catch (err) {
+                    notify(err instanceof Error ? err.message : 'Failed to request info.');
+                  }
                 }}
                 className="px-3 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-xs font-medium text-dark-on-surface hover:bg-dark-surface-container-high"
               >

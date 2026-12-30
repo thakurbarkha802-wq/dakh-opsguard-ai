@@ -1,116 +1,149 @@
-import React, { createContext, useContext, useState } from 'react';
-import { DEMO_POLICIES, DEMO_TICKETS, INITIAL_AUDIT_LOG } from '../data/demoData';
-import { AuditEntry, PolicyDocument, Ticket, TicketStatus } from '../types/opsguard';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { apiClient } from '../api/client';
+import { AuditEntry, Department, PolicyDocument, Priority, Ticket, TicketStatus } from '../types/opsguard';
 
 interface OpsGuardContextValue {
   tickets: Ticket[];
+  departments: Department[];
   policies: PolicyDocument[];
   auditLog: AuditEntry[];
+  loading: boolean;
+  apiError: string | null;
   globalSearch: string;
   setGlobalSearch: (q: string) => void;
+  refreshAll: () => Promise<void>;
   updateTicketStatus: (
     ticketId: string,
     status: TicketStatus,
     note?: string,
-    actionLabel?: AuditEntry['action']
-  ) => void;
-  bulkAssignDepartment: (ticketIds: string[], department: string) => void;
-  addDemoPolicy: (name: string, category: string, docType: PolicyDocument['docType'], passage: string) => void;
-  runSimulatedTriage: () => string;
+    actionLabel?: string
+  ) => Promise<void>;
+  updateTicketPriority: (ticketId: string, priority: Priority, note?: string) => Promise<void>;
+  assignTicketDepartment: (ticketId: string, department: string, note?: string) => Promise<void>;
+  bulkAssignDepartment: (ticketIds: string[], department: string) => Promise<void>;
+  addDemoPolicy: (
+    name: string,
+    category: string,
+    docType: PolicyDocument['docType'],
+    passage: string
+  ) => Promise<void>;
+  runSimulatedTriage: () => Promise<string>;
 }
 
 const OpsGuardContext = createContext<OpsGuardContextValue | undefined>(undefined);
 
 export function OpsGuardProvider({ children }: { children: React.ReactNode }) {
-  const [tickets, setTickets] = useState<Ticket[]>(DEMO_TICKETS);
-  const [policies, setPolicies] = useState<PolicyDocument[]>(DEMO_POLICIES);
-  const [auditLog, setAuditLog] = useState<AuditEntry[]>(INITIAL_AUDIT_LOG);
+  const [tickets, setTickets] = useState<Ticket[]>([]);
+  const [departments, setDepartments] = useState<Department[]>([]);
+  const [policies, setPolicies] = useState<PolicyDocument[]>([]);
+  const [auditLog, setAuditLog] = useState<AuditEntry[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [apiError, setApiError] = useState<string | null>(null);
   const [globalSearch, setGlobalSearch] = useState('');
 
-  const addAudit = (ticketId: string, action: AuditEntry['action'], details: string) => {
-    const entry: AuditEntry = {
-      id: `AUD-${1043 + auditLog.length}`,
-      timestamp: new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
-      ticketId,
-      action,
-      actor: 'Elena Vance (Ops Lead)',
-      details,
-    };
-    setAuditLog((prev) => [entry, ...prev]);
+  const refreshAuditLogs = useCallback(async () => {
+    const res = await apiClient.getAuditLogs();
+    setAuditLog(res.auditLogs);
+  }, []);
+
+  const refreshAll = useCallback(async () => {
+    setLoading(true);
+    try {
+      const [ticketsRes, policiesRes, auditRes] = await Promise.all([
+        apiClient.getTickets(),
+        apiClient.getPolicies(),
+        apiClient.getAuditLogs(),
+      ]);
+      setTickets(ticketsRes.tickets);
+      setDepartments(ticketsRes.departments);
+      setPolicies(policiesRes.policies);
+      setAuditLog(auditRes.auditLogs);
+      setApiError(null);
+    } catch (err) {
+      setApiError(
+        err instanceof Error
+          ? `Backend API unavailable: ${err.message}`
+          : 'Backend API unavailable.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshAll();
+  }, [refreshAll]);
+
+  const replaceTicket = (updated: Ticket) => {
+    setTickets((prev) => prev.map((t) => (t.id === updated.id ? updated : t)));
   };
 
-  const updateTicketStatus = (
+  const updateTicketStatus = async (
     ticketId: string,
     status: TicketStatus,
     note?: string,
-    actionLabel: AuditEntry['action'] = 'Approved & Routed'
+    actionLabel?: string
   ) => {
-    setTickets((prev) =>
-      prev.map((t) =>
-        t.id === ticketId
-          ? {
-              ...t,
-              status,
-              humanReviewNote: note ? `${status} — ${note}` : status,
-            }
-          : t
-      )
-    );
-    addAudit(ticketId, actionLabel, note || `Status updated to ${status} in demo session.`);
+    const updated = await apiClient.updateStatus(ticketId, status, note, actionLabel);
+    replaceTicket(updated);
+    await refreshAuditLogs();
   };
 
-  const bulkAssignDepartment = (ticketIds: string[], department: string) => {
-    setTickets((prev) =>
-      prev.map((t) => (ticketIds.includes(t.id) ? { ...t, department } : t))
-    );
-    addAudit(ticketIds.join(', '), 'Bulk Assigned', `Assigned ${ticketIds.length} ticket(s) to ${department}.`);
+  const updateTicketPriority = async (ticketId: string, priority: Priority, note?: string) => {
+    const updated = await apiClient.updatePriority(ticketId, priority, note);
+    replaceTicket(updated);
+    await refreshAuditLogs();
   };
 
-  const addDemoPolicy = (
+  const assignTicketDepartment = async (
+    ticketId: string,
+    department: string,
+    note?: string
+  ) => {
+    const updated = await apiClient.assignDepartment(ticketId, department, note);
+    replaceTicket(updated);
+    await refreshAuditLogs();
+  };
+
+  const bulkAssignDepartment = async (ticketIds: string[], department: string) => {
+    const res = await apiClient.bulkAssignDepartment(ticketIds, department);
+    const updatedMap = new Map(res.tickets.map((t) => [t.id, t]));
+    setTickets((prev) => prev.map((t) => updatedMap.get(t.id) ?? t));
+    await refreshAuditLogs();
+  };
+
+  const addDemoPolicy = async (
     name: string,
     category: string,
     docType: PolicyDocument['docType'],
     passage: string
   ) => {
-    const newId = `DEMO-DOC-0${policies.length + 1}`;
-    const newDoc: PolicyDocument = {
-      id: newId,
-      name: name.endsWith('.pdf') ? name : `${name}.pdf`,
-      docType,
-      category,
-      version: 'v0.1',
-      updated: 'Dec 30, 2026',
-      verification: 'Awaiting Approval',
-      indexed: false,
-      totalPages: 1,
-      defaultPage: 1,
-      pages: [
-        {
-          pageNumber: 1,
-          section: '1.1',
-          beforeText: 'Synthetic demo policy uploaded in current browser session.',
-          highlightedPassage: passage,
-          afterText: 'Awaiting Operations Lead verification before AI indexing.',
-        },
-      ],
-    };
-    setPolicies((prev) => [newDoc, ...prev]);
+    const created = await apiClient.createPolicy(name, category, docType, passage);
+    setPolicies((prev) => [created, ...prev]);
+    await refreshAuditLogs();
   };
 
-  const runSimulatedTriage = () => {
-    addAudit('QUEUE', 'AI Triage Run', 'Simulated AI triage pass completed on 6 synthetic demo tickets.');
-    return 'Simulated AI triage pass completed on 6 synthetic demo cases.';
+  const runSimulatedTriage = async () => {
+    const entry = await apiClient.runTriage();
+    setAuditLog((prev) => [entry, ...prev]);
+    return entry.details;
   };
 
   return (
     <OpsGuardContext.Provider
       value={{
         tickets,
+        departments,
         policies,
         auditLog,
+        loading,
+        apiError,
         globalSearch,
         setGlobalSearch,
+        refreshAll,
         updateTicketStatus,
+        updateTicketPriority,
+        assignTicketDepartment,
         bulkAssignDepartment,
         addDemoPolicy,
         runSimulatedTriage,
