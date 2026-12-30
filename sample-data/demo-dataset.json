@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "disclaimer": "Synthetic demonstration dataset only. Not official DAKH company data.",
+    "environment": "DEMO DATA"
+  },
+  "tickets": [
+    {
+      "id": "OPS-4821",
+      "title": "Internship submission portal unavailable",
+      "subtitle": "34 students impacted • 502 upload timeout",
+      "category": "Platform Access",
+      "priority": "Critical",
+      "department": "Infrastructure Ops",
+      "sla": "00h 42m",
+      "slaStatus": "critical",
+      "confidence": 96,
+      "status": "Human Review",
+      "student": "Aarav Mehta",
+      "studentId": "STU-90412",
+      "cohort": "Cohort 2026-B"
+    },
+    {
+      "id": "OPS-4804",
+      "title": "Student account access problem",
+      "subtitle": "Expired hardware MFA token lockout",
+      "category": "Identity & SSO",
+      "priority": "Critical",
+      "department": "Identity & Access",
+      "sla": "00h 28m",
+      "slaStatus": "critical",
+      "confidence": 74,
+      "status": "Escalated",
+      "student": "Liam O'Connor",
+      "studentId": "STU-88210",
+      "cohort": "Cohort 2026-A"
+    },
+    {
+      "id": "OPS-4819",
+      "title": "Project review pending",
+      "subtitle": "Capstone evaluation overdue 36h",
+      "category": "Evaluation",
+      "priority": "High",
+      "department": "Academic Review",
+      "sla": "01h 35m",
+      "slaStatus": "warning",
+      "confidence": 91,
+      "status": "Awaiting Sign-off",
+      "student": "Sofia Lindqvist",
+      "studentId": "STU-91004",
+      "cohort": "Cohort 2026-B"
+    },
+    {
+      "id": "OPS-4812",
+      "title": "Mentor scheduling conflict",
+      "subtitle": "Double-booked sprint review session",
+      "category": "Mentorship",
+      "priority": "High",
+      "department": "Mentor Operations",
+      "sla": "01h 50m",
+      "slaStatus": "warning",
+      "confidence": 78,
+      "status": "Human Review",
+      "student": "Maya Chen",
+      "studentId": "STU-89543",
+      "cohort": "Cohort 2026-B"
+    },
+    {
+      "id": "OPS-4815",
+      "title": "Certificate information correction",
+      "subtitle": "Legal name spelling mismatch on PDF",
+      "category": "Credentials",
+      "priority": "Medium",
+      "department": "Registrar & Records",
+      "sla": "04h 18m",
+      "slaStatus": "normal",
+      "confidence": 94,
+      "status": "Auto-Matched",
+      "student": "Daniel Okafor",
+      "studentId": "STU-87419",
+      "cohort": "Cohort 2025-C"
+    },
+    {
+      "id": "OPS-4808",
+      "title": "Learning resource access issue",
+      "subtitle": "Week 6 lab dataset entitlement synced",
+      "category": "LMS Content",
+      "priority": "Low",
+      "department": "Curriculum Support",
+      "sla": "09h 12m",
+      "slaStatus": "normal",
+      "confidence": 97,
+      "status": "Resolved",
+      "student": "Priya Nair",
+      "studentId": "STU-90118",
+      "cohort": "Cohort 2026-B"
+    }
+  ]
+}

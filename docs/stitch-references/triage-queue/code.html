@@ -1,0 +1,1409 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAKH OpsGuard AI — Triage Queue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-violet': '#7C3AED',
+        'on-electric-violet': '#FFFFFF',
+        'cyan-highlight': '#22D3EE',
+        'on-cyan-highlight': '#042830',
+        'success': '#10B981',
+        'on-success': '#042F1E',
+        'success-container': '#064E3B',
+        'on-success-container': '#6EE7B7',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1002',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'critical': '#DC2626',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#450A0A',
+        'on-critical-container': '#FCA5A5',
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3AED',
+        'light-on-primary-container': '#EDE0FF',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#57DFFE',
+        'light-on-secondary-container': '#00424E',
+        'light-tertiary': '#7D3D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A15100',
+        'light-on-tertiary-container': '#FFE0CD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#161B2A',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D5D9ED',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E3E7FC',
+        'light-surface-container-highest': '#DEE2F6',
+        'light-on-surface': '#161B2A',
+        'light-surface-variant': '#E9DEF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'light-inverse-surface': '#2B303F',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#D2BBFF',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#4CD7F6',
+        'dark-on-secondary': '#003640',
+        'dark-secondary-container': '#0E4A5A',
+        'dark-on-secondary-container': '#ACEDFF',
+        'dark-tertiary': '#FFB784',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#A15100',
+        'dark-on-tertiary-container': '#FFE0CD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E1321',
+        'dark-on-background': '#DEE2F6',
+        'dark-surface': '#0E1321',
+        'dark-surface-dim': '#090E1C',
+        'dark-surface-bright': '#252A39',
+        'dark-surface-container-lowest': '#090E1C',
+        'dark-surface-container-low': '#141A29',
+        'dark-surface-container': '#1A2133',
+        'dark-surface-container-high': '#22293D',
+        'dark-surface-container-highest': '#2B334A',
+        'dark-on-surface': '#E6EAF8',
+        'dark-surface-variant': '#2B334A',
+        'dark-on-surface-variant': '#A6B0CA',
+        'dark-outline': '#6B7694',
+        'dark-outline-variant': '#2A334B',
+        'dark-inverse-surface': '#DEE2F6',
+        'dark-inverse-on-surface': '#161B2A',
+        'dark-inverse-primary': '#732EE4',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    * { scrollbar-width: thin; scrollbar-color: #2A334B #0E1321; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-electric-violet selection:text-on-electric-violet">
+
+  <!-- Root App Shell: 1440x1000 Desktop Target -->
+  <div class="min-h-[1024px] flex bg-dark-surface text-dark-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR (Identical Shell to Operational Intelligence) -->
+    <aside class="w-56 shrink-0 min-h-[1024px] bg-dark-surface-container-low border-r border-dark-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl p-gutter-lg">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-8 h-8 rounded-sm bg-electric-violet flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-4 h-4 text-on-electric-violet" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-tight">DAKH OpsGuard</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">AI Platform</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../operational-intelligence/OperationalIntelligence.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+
+          <a href="#triage-queue" aria-current="page" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="layers" class="w-4 h-4 text-dark-primary" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Triage Queue</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 px-gutter-xs py-gutter-xs rounded-xs bg-dark-primary-container text-dark-on-primary-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">24</span>
+            </span>
+          </a>
+
+          <a href="#ai-intelligence" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors duration-state-change">
+            <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Intelligence</span>
+          </a>
+
+          <a href="#policy-library" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors duration-state-change">
+            <i data-lucide="book-open-check" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Policy Library</span>
+          </a>
+
+          <a href="#analytics" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors duration-state-change">
+            <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analytics</span>
+          </a>
+
+          <a href="#audit-history" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors duration-state-change">
+            <i data-lucide="history" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit History</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: System Status & Demo Indicator -->
+      <div class="p-gutter-lg border-t border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Triage Engine</span>
+          <span class="inline-flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container">Nominal</span>
+          </span>
+        </div>
+        <div class="px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Environment</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary whitespace-nowrap">DEMO DATA</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col bg-dark-surface">
+
+      <!-- TOP NAVIGATION -->
+      <header class="h-14 shrink-0 px-gutter-xl border-b border-dark-outline-variant bg-dark-surface-container-low flex items-center justify-between gap-gutter-lg">
+        <!-- Breadcrumbs -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">DAKH OpsGuard AI</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-dark-on-surface-variant" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Operations</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-dark-on-surface-variant" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Triage Queue</span>
+        </nav>
+
+        <!-- Right Controls: Global Search, Notification, User Profile & Role -->
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-72 rounded-sm bg-dark-surface-container border border-dark-outline-variant focus-within:border-dark-primary transition-colors duration-state-change">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-dark-on-surface-variant ml-gutter-md shrink-0" aria-hidden="true"></i>
+            <input id="global-search-input" type="search" aria-label="Global search" placeholder="Search tickets, policies..." class="w-full bg-transparent border-0 text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0 px-gutter-sm py-1.5">
+            <button type="submit" aria-label="Submit search" class="mr-gutter-xs px-gutter-xs py-0.5 rounded-xs bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">⌘K</span>
+            </button>
+          </form>
+
+          <!-- Notification Button -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread alerts" class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-cyan-highlight"></span>
+          </button>
+
+          <!-- Divider -->
+          <div class="w-px h-5 bg-dark-outline-variant"></div>
+
+          <!-- User Profile + Role Indicator -->
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-full bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center border border-dark-outline-variant shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md">EV</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface leading-tight">Elena Vance</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary leading-tight">Ops Lead</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header Row -->
+        <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-md">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Triage Queue</h1>
+              <span data-component-id="badge-status-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant">
+                <i data-lucide="database" class="w-3 h-3 text-dark-secondary" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">SYNTHETIC DEMO DATA</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              Review, prioritise and manage incoming operational requests.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <!-- State Preview Selector (Allows testing Empty/Error states) -->
+            <div class="flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-sm bg-dark-surface-container border border-dark-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap">View State:</span>
+              <select id="view-state-select" aria-label="Preview queue state" class="bg-transparent border-0 text-label-md font-label text-dark-on-surface focus:ring-0 py-1 pr-6 cursor-pointer">
+                <option value="active" class="bg-dark-surface-container text-dark-on-surface">Active Queue (Demo)</option>
+                <option value="empty-tickets" class="bg-dark-surface-container text-dark-on-surface">No Tickets Found</option>
+                <option value="empty-search" class="bg-dark-surface-container text-dark-on-surface">No Search Results</option>
+                <option value="loading" class="bg-dark-surface-container text-dark-on-surface">Loading State</option>
+                <option value="api-error" class="bg-dark-surface-container text-dark-on-surface">API Error State</option>
+                <option value="access-denied" class="bg-dark-surface-container text-dark-on-surface">Access Denied State</option>
+              </select>
+            </div>
+
+            <!-- Primary CTA -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-electric-violet text-on-electric-violet hover:bg-light-primary transition-colors duration-state-change cursor-pointer">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Run AI Triage</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- QUEUE SUMMARY KPI CARDS (5 Cards) -->
+        <section aria-label="Queue summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+          <!-- KPI 1: Total Tickets -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Total Tickets</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-xs bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant">Demo</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">142</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary tabular-nums">+12 today</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Active intake queue</span>
+          </article>
+
+          <!-- KPI 2: Critical -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Critical</span>
+              <i data-lucide="alert-octagon" class="w-4 h-4 text-on-critical-container" aria-hidden="true"></i>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-critical-container tabular-nums">7</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-xs bg-critical-container text-on-critical-container border border-critical whitespace-nowrap">2 &lt;1h SLA</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">P1 immediate escalation</span>
+          </article>
+
+          <!-- KPI 3: High Priority -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">High Priority</span>
+              <i data-lucide="arrow-up-circle" class="w-4 h-4 text-on-warning-container" aria-hidden="true"></i>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-warning-container tabular-nums">34</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">24% share</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Urgent student blockers</span>
+          </article>
+
+          <!-- KPI 4: Awaiting Review -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Awaiting Review</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-xs bg-dark-primary-container text-dark-on-primary-container">AI Ready</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-primary tabular-nums">24</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Human sign-off</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Pending operator approval</span>
+          </article>
+
+          <!-- KPI 5: SLA Breached -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">SLA Breached</span>
+              <i data-lucide="clock-alert" class="w-4 h-4 text-on-critical-container" aria-hidden="true"></i>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-critical-container tabular-nums">3</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-xs bg-critical-container text-on-critical-container border border-critical whitespace-nowrap">Overdue</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Requires immediate action</span>
+          </article>
+        </section>
+
+        <!-- FILTER TOOLBAR & BULK ACTIONS BAR -->
+        <section aria-label="Queue filters and bulk operations" class="rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Search by ticket ID or description -->
+            <div class="relative flex items-center flex-1 min-w-[220px] rounded-sm bg-dark-surface-container-low border border-dark-outline-variant focus-within:border-dark-primary transition-colors duration-state-change">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-dark-on-surface-variant ml-gutter-md shrink-0" aria-hidden="true"></i>
+              <input id="queue-filter-search" type="search" aria-label="Search by ticket ID or description" placeholder="Filter by ticket ID, student, or description..." class="w-full bg-transparent border-0 text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0 px-gutter-sm py-1.5">
+            </div>
+
+            <!-- Priority Filter -->
+            <select id="filter-priority" aria-label="Filter by priority" class="rounded-sm bg-dark-surface-container-low border border-dark-outline-variant text-label-md font-label text-dark-on-surface px-gutter-md py-1.5 focus:border-dark-primary focus:ring-0 cursor-pointer">
+              <option value="all">All Priorities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+
+            <!-- Department Filter -->
+            <select id="filter-department" aria-label="Filter by department" class="rounded-sm bg-dark-surface-container-low border border-dark-outline-variant text-label-md font-label text-dark-on-surface px-gutter-md py-1.5 focus:border-dark-primary focus:ring-0 cursor-pointer">
+              <option value="all">All Departments</option>
+              <option value="Infrastructure Ops">Infrastructure Ops</option>
+              <option value="Academic Review">Academic Review</option>
+              <option value="Registrar &amp; Records">Registrar &amp; Records</option>
+              <option value="Mentor Operations">Mentor Operations</option>
+              <option value="Identity &amp; Access">Identity &amp; Access</option>
+            </select>
+
+            <!-- Status Filter -->
+            <select id="filter-status" aria-label="Filter by status" class="rounded-sm bg-dark-surface-container-low border border-dark-outline-variant text-label-md font-label text-dark-on-surface px-gutter-md py-1.5 focus:border-dark-primary focus:ring-0 cursor-pointer">
+              <option value="all">All Statuses</option>
+              <option value="Awaiting Review">Awaiting Review</option>
+              <option value="Escalated">Escalated</option>
+              <option value="Auto-Routed">Auto-Routed</option>
+              <option value="In Progress">In Progress</option>
+            </select>
+
+            <!-- Date Range -->
+            <select id="filter-date" aria-label="Filter by date range" class="rounded-sm bg-dark-surface-container-low border border-dark-outline-variant text-label-md font-label text-dark-on-surface px-gutter-md py-1.5 focus:border-dark-primary focus:ring-0 cursor-pointer">
+              <option value="7d">Last 7 Days</option>
+              <option value="24h">Last 24 Hours</option>
+              <option value="30d">Last 30 Days</option>
+            </select>
+
+            <!-- Sort -->
+            <select id="filter-sort" aria-label="Sort tickets" class="rounded-sm bg-dark-surface-container-low border border-dark-outline-variant text-label-md font-label text-dark-on-surface px-gutter-md py-1.5 focus:border-dark-primary focus:ring-0 cursor-pointer">
+              <option value="priority">Sort: Priority</option>
+              <option value="sla">Sort: SLA Remaining</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="oldest">Sort: Oldest</option>
+            </select>
+          </div>
+
+          <!-- Bulk Operations Bar -->
+          <div id="bulk-actions-bar" class="pt-gutter-sm border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="bulk-selected-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-xs bg-dark-surface-container-high text-dark-secondary border border-dark-outline-variant tabular-nums">0 selected</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Select tickets to enable safe bulk operations (confirmation required)</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button id="bulk-assign-dept-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors duration-state-change cursor-pointer disabled:opacity-50" disabled>
+                <i data-lucide="building-2" class="w-3.5 h-3.5 text-dark-on-surface-variant" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Assign Department</span>
+              </button>
+
+              <button id="bulk-change-reviewer-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors duration-state-change cursor-pointer disabled:opacity-50" disabled>
+                <i data-lucide="user-cog" class="w-3.5 h-3.5 text-dark-on-surface-variant" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Change Reviewer</span>
+              </button>
+
+              <button id="bulk-export-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors duration-state-change cursor-pointer disabled:opacity-50" disabled>
+                <i data-lucide="download" class="w-3.5 h-3.5 text-dark-on-surface-variant" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Export Selected</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- MAIN WORKSPACE: TICKET TABLE + TICKET DETAILS DRAWER -->
+        <section id="active-queue-workspace" aria-label="Ticket queue and details drawer" class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_380px] gap-gutter-lg items-stretch">
+
+          <!-- MAIN TICKET TABLE -->
+          <div class="flex flex-col rounded-md bg-dark-surface-container border border-dark-outline-variant overflow-hidden min-w-0">
+            <div class="px-gutter-lg py-gutter-md border-b border-dark-outline-variant bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface truncate">Incoming Requests</h2>
+                <span id="visible-ticket-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-xs bg-dark-surface-container-high text-dark-secondary border border-dark-outline-variant whitespace-nowrap shrink-0">6 Sample Tickets • DEMO DATA</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap shrink-0">Select row for details</span>
+            </div>
+
+            <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-dark-surface-container-low border-b border-dark-outline-variant">
+                  <tr>
+                    <th scope="col" class="pl-gutter-md pr-gutter-xs py-gutter-md w-10">
+                      <input id="select-all-checkbox" type="checkbox" aria-label="Select all visible tickets" class="rounded-xs bg-dark-surface-container border-dark-outline text-electric-violet focus:ring-electric-violet cursor-pointer">
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Ticket ID</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md min-w-[210px]">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Issue Description</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Student</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Category</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Priority</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Department</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Created</span>
+                    </th>
+                    <th scope="col" aria-sort="ascending" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">SLA Remaining</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">AI Status</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Reviewer</span>
+                    </th>
+                    <th scope="col" class="pl-gutter-sm pr-gutter-md py-gutter-md whitespace-nowrap text-right">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="queue-table-body" class="divide-y divide-dark-outline-variant">
+
+                  <!-- Row 1: Selected by default -->
+                  <tr data-ticket-id="OPS-4821" data-priority="Critical" data-department="Infrastructure Ops" data-status="Escalated" aria-selected="true" class="border-l-2 border-l-electric-violet bg-dark-surface-container-high hover:bg-dark-surface-container-highest transition-colors duration-state-change cursor-pointer">
+                    <td class="pl-gutter-md pr-gutter-xs py-gutter-lg align-top">
+                      <input type="checkbox" class="row-checkbox rounded-xs bg-dark-surface-container border-dark-outline text-electric-violet focus:ring-electric-violet cursor-pointer" aria-label="Select OPS-4821">
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">OPS-4821</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-snug">Internship submission portal unavailable</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">502 gateway timeout on upload endpoint</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Aarav Mehta</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Platform Access</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-critical-container text-on-critical-container border border-critical">
+                        <i data-lucide="alert-octagon" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Critical</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Infrastructure Ops</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Dec 30, 06:22</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-critical-container text-on-critical-container border border-critical">
+                        <i data-lucide="clock" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">00h 42m</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-primary-container text-dark-on-primary-container">
+                        <i data-lucide="sparkles" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready • 96%</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Elena Vance</span>
+                    </td>
+                    <td class="pl-gutter-sm pr-gutter-md py-gutter-lg whitespace-nowrap align-top text-right">
+                      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors cursor-pointer">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inspect</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2: SLA Breached -->
+                  <tr data-ticket-id="OPS-4804" data-priority="Critical" data-department="Identity &amp; Access" data-status="Escalated" aria-selected="false" class="border-l-2 border-l-transparent bg-dark-surface-container-low hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <td class="pl-gutter-md pr-gutter-xs py-gutter-lg align-top">
+                      <input type="checkbox" class="row-checkbox rounded-xs bg-dark-surface-container border-dark-outline text-electric-violet focus:ring-electric-violet cursor-pointer" aria-label="Select OPS-4804">
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">OPS-4804</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-snug">Student account access problem</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Expired hardware MFA token lockout</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Liam O&#39;Connor</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Identity &amp; SSO</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-critical-container text-on-critical-container border border-critical">
+                        <i data-lucide="alert-octagon" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Critical</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Identity &amp; Access</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Dec 30, 04:10</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-critical-container text-on-critical-container border border-critical">
+                        <i data-lucide="alert-triangle" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">Breached (-18m)</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-warning-container text-on-warning-container border border-warning">
+                        <i data-lucide="file-warning" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Missing Policy</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Marcus Reid</span>
+                    </td>
+                    <td class="pl-gutter-sm pr-gutter-md py-gutter-lg whitespace-nowrap align-top text-right">
+                      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors cursor-pointer">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inspect</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3 -->
+                  <tr data-ticket-id="OPS-4819" data-priority="High" data-department="Academic Review" data-status="Awaiting Review" aria-selected="false" class="border-l-2 border-l-transparent bg-dark-surface-container hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <td class="pl-gutter-md pr-gutter-xs py-gutter-lg align-top">
+                      <input type="checkbox" class="row-checkbox rounded-xs bg-dark-surface-container border-dark-outline text-electric-violet focus:ring-electric-violet cursor-pointer" aria-label="Select OPS-4819">
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">OPS-4819</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-snug">Project review pending</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Capstone evaluation overdue 36h</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Sofia Lindqvist</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Evaluation</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-warning-container text-on-warning-container border border-warning">
+                        <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">High</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Academic Review</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Dec 29, 18:45</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-warning-container text-on-warning-container border border-warning">
+                        <i data-lucide="clock" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">01h 35m</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-primary-container text-dark-on-primary-container">
+                        <i data-lucide="sparkles" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready • 91%</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Dr. K. Patel</span>
+                    </td>
+                    <td class="pl-gutter-sm pr-gutter-md py-gutter-lg whitespace-nowrap align-top text-right">
+                      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors cursor-pointer">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inspect</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4 -->
+                  <tr data-ticket-id="OPS-4812" data-priority="High" data-department="Mentor Operations" data-status="Awaiting Review" aria-selected="false" class="border-l-2 border-l-transparent bg-dark-surface-container-low hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <td class="pl-gutter-md pr-gutter-xs py-gutter-lg align-top">
+                      <input type="checkbox" class="row-checkbox rounded-xs bg-dark-surface-container border-dark-outline text-electric-violet focus:ring-electric-violet cursor-pointer" aria-label="Select OPS-4812">
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">OPS-4812</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-snug">Mentor scheduling conflict</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Double-booked sprint review session</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Maya Chen</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Mentorship</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-warning-container text-on-warning-container border border-warning">
+                        <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">High</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Mentor Operations</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Dec 29, 15:20</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-warning-container text-on-warning-container border border-warning">
+                        <i data-lucide="clock" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">01h 50m</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-warning-container text-on-warning-container border border-warning">
+                        <i data-lucide="file-warning" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Missing Policy</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Unassigned</span>
+                    </td>
+                    <td class="pl-gutter-sm pr-gutter-md py-gutter-lg whitespace-nowrap align-top text-right">
+                      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors cursor-pointer">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inspect</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5 -->
+                  <tr data-ticket-id="OPS-4815" data-priority="Medium" data-department="Registrar &amp; Records" data-status="Auto-Routed" aria-selected="false" class="border-l-2 border-l-transparent bg-dark-surface-container hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <td class="pl-gutter-md pr-gutter-xs py-gutter-lg align-top">
+                      <input type="checkbox" class="row-checkbox rounded-xs bg-dark-surface-container border-dark-outline text-electric-violet focus:ring-electric-violet cursor-pointer" aria-label="Select OPS-4815">
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">OPS-4815</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-snug">Certificate information correction</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Legal name spelling mismatch on PDF</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Daniel Okafor</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Credentials</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container-high text-dark-on-surface border border-dark-outline">
+                        <i data-lucide="minus" class="w-3.5 h-3.5 text-dark-secondary" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Medium</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Registrar &amp; Records</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Dec 29, 11:05</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">04h 18m</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-secondary-container text-dark-on-secondary-container">
+                        <i data-lucide="cpu" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready • 94%</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Clara Gomez</span>
+                    </td>
+                    <td class="pl-gutter-sm pr-gutter-md py-gutter-lg whitespace-nowrap align-top text-right">
+                      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors cursor-pointer">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inspect</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 6 -->
+                  <tr data-ticket-id="OPS-4798" data-priority="Low" data-department="Academic Review" data-status="In Progress" aria-selected="false" class="border-l-2 border-l-transparent bg-dark-surface-container-low hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <td class="pl-gutter-md pr-gutter-xs py-gutter-lg align-top">
+                      <input type="checkbox" class="row-checkbox rounded-xs bg-dark-surface-container border-dark-outline text-electric-violet focus:ring-electric-violet cursor-pointer" aria-label="Select OPS-4798">
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">OPS-4798</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-snug">Transcript module weight inquiry</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Clarification on elective credit weighting</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Priya Nair</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Curriculum</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant">
+                        <i data-lucide="arrow-down" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Low</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Academic Review</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Dec 28, 16:40</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">11h 05m</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant">
+                        <i data-lucide="loader" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Pending</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Dr. K. Patel</span>
+                    </td>
+                    <td class="pl-gutter-sm pr-gutter-md py-gutter-lg whitespace-nowrap align-top text-right">
+                      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors cursor-pointer">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inspect</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TICKET DETAILS DRAWER -->
+          <aside id="ticket-details-drawer" aria-label="Ticket Details Drawer" class="rounded-md bg-dark-surface-container border border-dark-outline flex flex-col justify-between overflow-hidden">
+            <!-- Drawer Header -->
+            <div class="px-gutter-lg py-gutter-md bg-dark-surface-container-low border-b border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-6 h-6 rounded-xs bg-dark-primary-container flex items-center justify-center">
+                  <i data-lucide="panel-right-open" class="w-3.5 h-3.5 text-dark-on-primary-container" aria-hidden="true"></i>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Ticket Details</h2>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span id="drawer-ticket-id" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-xs bg-dark-primary-container text-dark-on-primary-container tabular-nums">OPS-4821</span>
+                <button id="drawer-close-btn" type="button" aria-label="Close drawer" class="w-7 h-7 rounded-xs flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors cursor-pointer">
+                  <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Drawer Body: All 9 Required Detail Sections -->
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+
+              <!-- 1. Full Issue Description -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Full Issue Description</span>
+                <p id="drawer-description" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface leading-relaxed">
+                  Cohort-wide internship submission portal is returning HTTP 502 Bad Gateway on final PDF upload for Cohort 2026-B ahead of the 11:00 UTC deadline.
+                </p>
+              </div>
+
+              <!-- 2. Student-Submitted Information -->
+              <div class="p-gutter-md rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Student-Submitted Info</span>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span id="drawer-student" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Aarav Mehta (STU-90412)</span>
+                  <span id="drawer-cohort" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary">Cohort 2026-B</span>
+                </div>
+                <span id="drawer-submitted-meta" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Submitted via Web Portal • Attachment: upload_error_screenshot.png</span>
+              </div>
+
+              <!-- 3. AI-Generated Summary, 4. Recommended Priority & Explanation, 5. Suggested Dept -->
+              <div class="p-gutter-md rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">AI-Generated Summary</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-xs bg-dark-primary-container text-dark-on-primary-container">Unverified Draft</span>
+                </div>
+                <p id="drawer-ai-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface leading-relaxed">
+                  34 correlated reports detected in the last 25 minutes on the same upload gateway. High likelihood of shared edge proxy timeout.
+                </p>
+
+                <div class="pt-gutter-xs border-t border-dark-outline-variant grid grid-cols-2 gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Recommended Priority</span>
+                    <span id="drawer-rec-priority" data-design-text-token="label-md" class="font-label text-label-md text-on-critical-container">Critical (P1)</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Suggested Dept</span>
+                    <span id="drawer-suggested-dept" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Infrastructure Ops</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Priority Explanation</span>
+                  <p id="drawer-priority-reason" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-relaxed">
+                    Multi-student submission deadline blocker within 4h window triggers P1 incident threshold.
+                  </p>
+                </div>
+              </div>
+
+              <!-- 6. Relevant Policy Evidence -->
+              <div id="drawer-policy-card" class="p-gutter-md rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Relevant Policy Evidence</span>
+                  <span id="drawer-policy-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-xs bg-dark-secondary-container text-dark-on-secondary-container">Demo Policy</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span id="drawer-policy-doc" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface truncate">Demo_Incident_Runbook.pdf</span>
+                  <span id="drawer-policy-page" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary shrink-0">p. [14] · Sec [3.2]</span>
+                </div>
+              </div>
+
+              <!-- 7. Missing Information -->
+              <div class="p-gutter-md rounded-sm bg-warning-container border border-warning flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-on-warning-container shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container">Missing Information</span>
+                </div>
+                <p id="drawer-missing-info" data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container">
+                  Browser HAR trace and student edge region ID were not included in the submission form.
+                </p>
+              </div>
+
+              <!-- 8. Suggested Next Steps -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Suggested Next Steps</span>
+                <p id="drawer-next-steps" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface leading-relaxed">
+                  1. Verify upload gateway health. 2. Switch traffic to fallback S3 bucket. 3. Issue 24h cohort extension notice upon operator approval.
+                </p>
+              </div>
+            </div>
+
+            <!-- Drawer Footer Actions -->
+            <footer class="px-gutter-lg py-gutter-md bg-dark-surface-container-low border-t border-dark-outline-variant flex items-center gap-gutter-sm">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-electric-violet text-on-electric-violet hover:bg-light-primary transition-colors duration-state-change cursor-pointer">
+                <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Approve &amp; Route</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Request Info</span>
+              </button>
+            </footer>
+          </aside>
+        </section>
+
+        <!-- EMPTY AND ERROR STATES CONTAINER (5 Dedicated States) -->
+        <section id="queue-state-panel" hidden aria-live="polite" class="rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-xl flex flex-col items-center justify-center text-center min-h-[360px] gap-gutter-md">
+          <!-- State 1: No Tickets Found -->
+          <div id="state-empty-tickets" hidden class="flex flex-col items-center gap-gutter-md max-w-md">
+            <div class="w-12 h-12 rounded-md bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center">
+              <i data-lucide="inbox" class="w-6 h-6 text-dark-secondary" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">No tickets in queue</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">All incoming student operational requests have been triaged and routed. New submissions will appear here automatically.</p>
+            </div>
+            <button type="button" onclick="resetQueueState()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest cursor-pointer">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Refresh Queue</span>
+            </button>
+          </div>
+
+          <!-- State 2: No Search Results -->
+          <div id="state-empty-search" hidden class="flex flex-col items-center gap-gutter-md max-w-md">
+            <div class="w-12 h-12 rounded-md bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center">
+              <i data-lucide="search-x" class="w-6 h-6 text-dark-primary" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">No matching tickets found</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">No tickets matched your current search query or filter combination. Try clearing one or more active filters.</p>
+            </div>
+            <button type="button" onclick="clearAllFilters()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-electric-violet text-on-electric-violet hover:bg-light-primary cursor-pointer">
+              <i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Clear Filters</span>
+            </button>
+          </div>
+
+          <!-- State 3: Loading State -->
+          <div id="state-loading" hidden class="flex flex-col items-center gap-gutter-md w-full max-w-xl">
+            <div class="flex items-center gap-gutter-sm text-dark-secondary">
+              <i data-lucide="loader-2" class="w-5 h-5 animate-spin" aria-hidden="true"></i>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Loading triage queue...</span>
+            </div>
+            <div class="w-full flex flex-col gap-gutter-sm">
+              <div class="h-12 w-full rounded-sm bg-dark-surface-container-high animate-pulse"></div>
+              <div class="h-12 w-full rounded-sm bg-dark-surface-container-high animate-pulse"></div>
+              <div class="h-12 w-full rounded-sm bg-dark-surface-container-high animate-pulse"></div>
+            </div>
+          </div>
+
+          <!-- State 4: API Error State -->
+          <div id="state-api-error" hidden class="flex flex-col items-center gap-gutter-md max-w-md">
+            <div class="w-12 h-12 rounded-md bg-critical-container border border-critical flex items-center justify-center">
+              <i data-lucide="server-crash" class="w-6 h-6 text-on-critical-container" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Unable to load triage queue</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">The operations intelligence service returned an upstream timeout (HTTP 504). Cached metrics remain visible above.</p>
+            </div>
+            <button type="button" onclick="resetQueueState()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-electric-violet text-on-electric-violet hover:bg-light-primary cursor-pointer">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Retry Connection</span>
+            </button>
+          </div>
+
+          <!-- State 5: Access Denied State -->
+          <div id="state-access-denied" hidden class="flex flex-col items-center gap-gutter-md max-w-md">
+            <div class="w-12 h-12 rounded-md bg-warning-container border border-warning flex items-center justify-center">
+              <i data-lucide="shield-alert" class="w-6 h-6 text-on-warning-container" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Queue access restricted</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Your current role does not include write or triage permissions for this department queue. Contact an Operations Administrator.</p>
+            </div>
+            <button type="button" onclick="resetQueueState()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest cursor-pointer">
+              <i data-lucide="key-round" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Request Access</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- BULK ACTION CONFIRMATION MODAL -->
+  <div id="bulk-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bulk-modal-title" class="fixed inset-0 z-50 bg-dark-surface-container-lowest/80 flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-md rounded-md bg-dark-surface-container border border-dark-outline p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-sm bg-warning-container border border-warning flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-4 h-4 text-on-warning-container" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <h3 id="bulk-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Confirm Bulk Operation</h3>
+            <span id="bulk-modal-subtitle" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Applies to 0 selected tickets</span>
+          </div>
+        </div>
+        <button id="bulk-modal-close" type="button" aria-label="Close modal" class="text-dark-on-surface-variant hover:text-dark-on-surface cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <label id="bulk-modal-label" for="bulk-modal-select" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Select target value</label>
+        <select id="bulk-modal-select" class="w-full rounded-sm bg-dark-surface-container-low border border-dark-outline-variant text-body-sm text-dark-on-surface px-gutter-md py-2 focus:border-dark-primary focus:ring-0">
+          <option value="Infrastructure Ops">Infrastructure Ops</option>
+          <option value="Academic Review">Academic Review</option>
+          <option value="Registrar &amp; Records">Registrar &amp; Records</option>
+          <option value="Mentor Operations">Mentor Operations</option>
+          <option value="Identity &amp; Access">Identity &amp; Access</option>
+        </select>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">
+          This change will be logged in Audit History under Elena Vance (Ops Lead).
+        </p>
+      </div>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+        <button id="bulk-modal-cancel" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest cursor-pointer">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span>
+        </button>
+        <button id="bulk-modal-confirm" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-electric-violet text-on-electric-violet hover:bg-light-primary cursor-pointer">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Confirm Change</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ticketDatabase = {
+      'OPS-4821': {
+        description: 'Cohort-wide internship submission portal is returning HTTP 502 Bad Gateway on final PDF upload for Cohort 2026-B ahead of the 11:00 UTC deadline.',
+        student: 'Aarav Mehta (STU-90412)',
+        cohort: 'Cohort 2026-B',
+        submittedMeta: 'Submitted via Web Portal • Attachment: upload_error_screenshot.png',
+        aiSummary: '34 correlated reports detected in the last 25 minutes on the same upload gateway. High likelihood of shared edge proxy timeout.',
+        recPriority: 'Critical (P1)',
+        suggestedDept: 'Infrastructure Ops',
+        priorityReason: 'Multi-student submission deadline blocker within 4h window triggers P1 incident threshold.',
+        policyStatus: 'Demo Policy',
+        policyMissing: false,
+        policyDoc: 'Demo_Incident_Runbook.pdf',
+        policyPage: 'p. [14] · Sec [3.2]',
+        missingInfo: 'Browser HAR trace and student edge region ID were not included in the submission form.',
+        nextSteps: '1. Verify upload gateway health. 2. Switch traffic to fallback S3 bucket. 3. Issue 24h cohort extension notice upon operator approval.'
+      },
+      'OPS-4804': {
+        description: 'Student cannot sign in to SSO or the proctored assessment portal after losing their hardware MFA token.',
+        student: "Liam O'Connor (STU-88219)",
+        cohort: 'Cohort 2026-A',
+        submittedMeta: 'Submitted via Emergency Form • Attachment: none',
+        aiSummary: 'Single-user MFA hardware token lockout with upcoming proctored exam window in 45 minutes.',
+        recPriority: 'Critical (P1)',
+        suggestedDept: 'Identity & Access',
+        priorityReason: 'Immediate exam access blocker; SLA already breached by 18 minutes.',
+        policyStatus: 'Missing Evidence',
+        policyMissing: true,
+        policyDoc: 'No indexed MFA bypass policy found',
+        policyPage: 'Page [N/A]',
+        missingInfo: 'Secondary institutional email verification and government photo ID check not yet completed.',
+        nextSteps: '1. Escalate to Identity Lead. 2. Verify secondary institutional email. 3. Issue 12h temporary bypass token.'
+      },
+      'OPS-4819': {
+        description: 'Capstone project evaluation has remained in pending status for 36 hours while graduation clearance closes Friday at 17:00 UTC.',
+        student: 'Sofia Lindqvist (STU-91044)',
+        cohort: 'Cohort 2025-D',
+        submittedMeta: 'Submitted via Student Portal • Attachment: capstone_repo_link.txt',
+        aiSummary: 'Assigned primary faculty reviewer is out of office; evaluation queue SLA exceeded by 12 hours.',
+        recPriority: 'High (P2)',
+        suggestedDept: 'Academic Review',
+        priorityReason: 'Graduation clearance deadline risk within 48h window.',
+        policyStatus: 'Demo Policy',
+        policyMissing: false,
+        policyDoc: 'Demo_Academic_SLA_Guide.pdf',
+        policyPage: 'p. [08] · Sec [2.1]',
+        missingInfo: 'None — all required rubric files and repository links are attached.',
+        nextSteps: '1. Reassign to secondary faculty reviewer pool. 2. Notify student of updated 4h review SLA.'
+      },
+      'OPS-4812': {
+        description: 'Weekly 1:1 mentor sprint review was double-booked following a DST timezone offset change.',
+        student: 'Maya Chen (STU-91502)',
+        cohort: 'Cohort 2026-B',
+        submittedMeta: 'Submitted via Calendar Sync • Attachment: ics_conflict.log',
+        aiSummary: 'Mentor calendar shows overlapping 30-minute slot with two students in UTC+1 and UTC-5.',
+        recPriority: 'High (P2)',
+        suggestedDept: 'Mentor Operations',
+        priorityReason: 'Affects final sprint milestone check-in within 2 hours.',
+        policyStatus: 'Missing Evidence',
+        policyMissing: true,
+        policyDoc: 'No indexed DST rescheduling policy found',
+        policyPage: 'Page [N/A]',
+        missingInfo: 'Student alternate availability slots for the next 24h are not yet confirmed.',
+        nextSteps: '1. Propose two verified mentor slots within 24h. 2. Trigger automated calendar resync.'
+      },
+      'OPS-4815': {
+        description: 'Issued completion certificate PDF contains a middle-initial spelling mismatch against the legal registry.',
+        student: 'Daniel Okafor (STU-87401)',
+        cohort: 'Cohort 2025-C',
+        submittedMeta: 'Submitted via Registrar Desk • Attachment: passport_redacted.pdf',
+        aiSummary: 'Automated OCR confirms legal name discrepancy between student registry and issued PDF credential.',
+        recPriority: 'Medium (P3)',
+        suggestedDept: 'Registrar & Records',
+        priorityReason: 'No active portal outage; standard credential reissue SLA applies.',
+        policyStatus: 'Demo Policy',
+        policyMissing: false,
+        policyDoc: 'Demo_Registrar_SOP.pdf',
+        policyPage: 'p. [03] · Sec [1.4]',
+        missingInfo: 'None — redacted ID verification document is attached.',
+        nextSteps: '1. Regenerate signed PDF credential. 2. Revoke prior serial hash in credential ledger.'
+      },
+      'OPS-4798': {
+        description: 'Student requests clarification on whether elective lab module #402 carries 2 or 3 weighted credits on the final transcript.',
+        student: 'Priya Nair (STU-92018)',
+        cohort: 'Cohort 2026-B',
+        submittedMeta: 'Submitted via Help Center • Attachment: none',
+        aiSummary: 'Routine curriculum credit-weighting inquiry; AI confidence pending syllabus lookup.',
+        recPriority: 'Low (P4)',
+        suggestedDept: 'Academic Review',
+        priorityReason: 'Informational request with no deadline impact.',
+        policyStatus: 'Demo Policy',
+        policyMissing: false,
+        policyDoc: 'Demo_Curriculum_Handbook.pdf',
+        policyPage: 'p. [22] · Sec [5.1]',
+        missingInfo: 'Program track code (Data Engineering vs. Applied AI) not specified by student.',
+        nextSteps: '1. Confirm student program track. 2. Send standardized credit-weighting breakdown.'
+      }
+    };
+
+    function resetQueueState() {
+      const sel = document.getElementById('view-state-select');
+      sel.value = 'active';
+      sel.dispatchEvent(new Event('change'));
+    }
+
+    function clearAllFilters() {
+      document.getElementById('queue-filter-search').value = '';
+      document.getElementById('filter-priority').value = 'all';
+      document.getElementById('filter-department').value = 'all';
+      document.getElementById('filter-status').value = 'all';
+      resetQueueState();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('queue-filter-search').value.trim().toLowerCase();
+      const prio = document.getElementById('filter-priority').value;
+      const dept = document.getElementById('filter-department').value;
+      const status = document.getElementById('filter-status').value;
+
+      const rows = document.querySelectorAll('#queue-table-body tr[data-ticket-id]');
+      let visibleCount = 0;
+
+      rows.forEach((row) => {
+        const text = row.textContent.toLowerCase();
+        const rPrio = row.getAttribute('data-priority');
+        const rDept = row.getAttribute('data-department');
+        const rStatus = row.getAttribute('data-status');
+
+        const matchQuery = !query || text.includes(query);
+        const matchPrio = prio === 'all' || rPrio === prio;
+        const matchDept = dept === 'all' || rDept === dept;
+        const matchStatus = status === 'all' || rStatus === status;
+
+        if (matchQuery && matchPrio && matchDept && matchStatus) {
+          row.hidden = false;
+          visibleCount++;
+        } else {
+          row.hidden = true;
+        }
+      });
+
+      document.getElementById('visible-ticket-badge').textContent = `${visibleCount} Sample Tickets • DEMO DATA`;
+
+      const stateSelect = document.getElementById('view-state-select').value;
+      if (stateSelect === 'active') {
+        if (visibleCount === 0) {
+          showStatePanel('empty-search');
+        } else {
+          document.getElementById('active-queue-workspace').hidden = false;
+          document.getElementById('queue-state-panel').hidden = true;
+        }
+      }
+    }
+
+    function showStatePanel(stateKey) {
+      const workspace = document.getElementById('active-queue-workspace');
+      const panel = document.getElementById('queue-state-panel');
+      const stateIds = ['empty-tickets', 'empty-search', 'loading', 'api-error', 'access-denied'];
+
+      if (stateKey === 'active') {
+        workspace.hidden = false;
+        panel.hidden = true;
+        return;
+      }
+
+      workspace.hidden = true;
+      panel.hidden = false;
+      stateIds.forEach((id) => {
+        document.getElementById(`state-${id}`).hidden = id !== stateKey;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+
+      // View state switcher
+      document.getElementById('view-state-select').addEventListener('change', (e) => {
+        showStatePanel(e.target.value);
+      });
+
+      // Filter listeners
+      ['queue-filter-search', 'filter-priority', 'filter-department', 'filter-status'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener(id === 'queue-filter-search' ? 'input' : 'change', applyFilters);
+      });
+
+      // Row selection -> Ticket Details Drawer
+      const rows = document.querySelectorAll('#queue-table-body tr[data-ticket-id]');
+      const drawer = document.getElementById('ticket-details-drawer');
+
+      rows.forEach((row) => {
+        row.addEventListener('click', (e) => {
+          if (e.target.type === 'checkbox') return;
+          const id = row.getAttribute('data-ticket-id');
+          const detail = ticketDatabase[id];
+          if (!detail) return;
+
+          rows.forEach((r) => {
+            r.setAttribute('aria-selected', 'false');
+            r.classList.remove('bg-dark-surface-container-high', 'border-l-electric-violet');
+            r.classList.add('border-l-transparent');
+          });
+          row.setAttribute('aria-selected', 'true');
+          row.classList.remove('border-l-transparent');
+          row.classList.add('bg-dark-surface-container-high', 'border-l-electric-violet');
+
+          drawer.hidden = false;
+          document.getElementById('drawer-ticket-id').textContent = id;
+          document.getElementById('drawer-description').textContent = detail.description;
+          document.getElementById('drawer-student').textContent = detail.student;
+          document.getElementById('drawer-cohort').textContent = detail.cohort;
+          document.getElementById('drawer-submitted-meta').textContent = detail.submittedMeta;
+          document.getElementById('drawer-ai-summary').textContent = detail.aiSummary;
+          document.getElementById('drawer-rec-priority').textContent = detail.recPriority;
+          document.getElementById('drawer-suggested-dept').textContent = detail.suggestedDept;
+          document.getElementById('drawer-priority-reason').textContent = detail.priorityReason;
+          document.getElementById('drawer-policy-badge').textContent = detail.policyStatus;
+          document.getElementById('drawer-policy-doc').textContent = detail.policyDoc;
+          document.getElementById('drawer-policy-page').textContent = detail.policyPage;
+          document.getElementById('drawer-missing-info').textContent = detail.missingInfo;
+          document.getElementById('drawer-next-steps').textContent = detail.nextSteps;
+
+          const pCard = document.getElementById('drawer-policy-card');
+          const pBadge = document.getElementById('drawer-policy-badge');
+          if (detail.policyMissing) {
+            pCard.classList.remove('border-dark-outline-variant');
+            pCard.classList.add('border-warning');
+            pBadge.classList.remove('bg-dark-secondary-container', 'text-dark-on-secondary-container');
+            pBadge.classList.add('bg-warning-container', 'text-on-warning-container');
+          } else {
+            pCard.classList.remove('border-warning');
+            pCard.classList.add('border-dark-outline-variant');
+            pBadge.classList.remove('bg-warning-container', 'text-on-warning-container');
+            pBadge.classList.add('bg-dark-secondary-container', 'text-dark-on-secondary-container');
+          }
+        });
+      });
+
+      document.getElementById('drawer-close-btn').addEventListener('click', () => {
+        drawer.hidden = true;
+      });
+
+      // Bulk selection logic
+      const selectAll = document.getElementById('select-all-checkbox');
+      const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+      const bulkCount = document.getElementById('bulk-selected-count');
+      const bulkButtons = [
+        document.getElementById('bulk-assign-dept-btn'),
+        document.getElementById('bulk-change-reviewer-btn'),
+        document.getElementById('bulk-export-btn')
+      ];
+
+      function updateBulkState() {
+        const checkedCount = Array.from(rowCheckboxes).filter((cb) => cb.checked).length;
+        bulkCount.textContent = `${checkedCount} selected`;
+        bulkButtons.forEach((btn) => {
+          btn.disabled = checkedCount === 0;
+        });
+      }
+
+      selectAll.addEventListener('change', () => {
+        rowCheckboxes.forEach((cb) => {
+          if (!cb.closest('tr').hidden) cb.checked = selectAll.checked;
+        });
+        updateBulkState();
+      });
+
+      rowCheckboxes.forEach((cb) => cb.addEventListener('change', updateBulkState));
+
+      // Bulk confirmation modal
+      const modal = document.getElementById('bulk-confirm-modal');
+      function openBulkModal(title, label, options) {
+        const count = Array.from(rowCheckboxes).filter((cb) => cb.checked).length;
+        document.getElementById('bulk-modal-title').textContent = title;
+        document.getElementById('bulk-modal-subtitle').textContent = `Applies to ${count} selected ticket(s)`;
+        document.getElementById('bulk-modal-label').textContent = label;
+        const sel = document.getElementById('bulk-modal-select');
+        sel.innerHTML = options.map((o) => `<option value="${o}">${o}</option>`).join('');
+        modal.hidden = false;
+      }
+
+      document.getElementById('bulk-assign-dept-btn').addEventListener('click', () => {
+        openBulkModal('Confirm Department Assignment', 'Assign selected tickets to department:', [
+          'Infrastructure Ops', 'Academic Review', 'Registrar & Records', 'Mentor Operations', 'Identity & Access'
+        ]);
+      });
+
+      document.getElementById('bulk-change-reviewer-btn').addEventListener('click', () => {
+        openBulkModal('Confirm Reviewer Change', 'Assign selected tickets to reviewer:', [
+          'Elena Vance (Ops Lead)', 'Marcus Reid', 'Dr. K. Patel', 'Clara Gomez'
+        ]);
+      });
+
+      document.getElementById('bulk-export-btn').addEventListener('click', () => {
+        openBulkModal('Confirm Record Export', 'Export format for selected demo records:', [
+          'CSV (Synthetic Demo Records)', 'JSON Audit Bundle (Demo)'
+        ]);
+      });
+
+      ['bulk-modal-close', 'bulk-modal-cancel', 'bulk-modal-confirm'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => {
+          modal.hidden = true;
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

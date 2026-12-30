@@ -1,0 +1,1141 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAKH OpsGuard AI — Operational Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-violet': '#7C3AED',
+        'on-electric-violet': '#FFFFFF',
+        'cyan-highlight': '#22D3EE',
+        'on-cyan-highlight': '#042830',
+        'success': '#10B981',
+        'on-success': '#042F1E',
+        'success-container': '#064E3B',
+        'on-success-container': '#6EE7B7',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1002',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'critical': '#DC2626',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#450A0A',
+        'on-critical-container': '#FCA5A5',
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3AED',
+        'light-on-primary-container': '#EDE0FF',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#57DFFE',
+        'light-on-secondary-container': '#00424E',
+        'light-tertiary': '#7D3D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A15100',
+        'light-on-tertiary-container': '#FFE0CD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#161B2A',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D5D9ED',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E3E7FC',
+        'light-surface-container-highest': '#DEE2F6',
+        'light-on-surface': '#161B2A',
+        'light-surface-variant': '#E9DEF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'light-inverse-surface': '#2B303F',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#D2BBFF',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#4CD7F6',
+        'dark-on-secondary': '#003640',
+        'dark-secondary-container': '#0E4A5A',
+        'dark-on-secondary-container': '#ACEDFF',
+        'dark-tertiary': '#FFB784',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#A15100',
+        'dark-on-tertiary-container': '#FFE0CD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E1321',
+        'dark-on-background': '#DEE2F6',
+        'dark-surface': '#0E1321',
+        'dark-surface-dim': '#090E1C',
+        'dark-surface-bright': '#252A39',
+        'dark-surface-container-lowest': '#090E1C',
+        'dark-surface-container-low': '#141A29',
+        'dark-surface-container': '#1A2133',
+        'dark-surface-container-high': '#22293D',
+        'dark-surface-container-highest': '#2B334A',
+        'dark-on-surface': '#E6EAF8',
+        'dark-surface-variant': '#2B334A',
+        'dark-on-surface-variant': '#A6B0CA',
+        'dark-outline': '#6B7694',
+        'dark-outline-variant': '#2A334B',
+        'dark-inverse-surface': '#DEE2F6',
+        'dark-inverse-on-surface': '#161B2A',
+        'dark-inverse-primary': '#732EE4',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    * { scrollbar-width: thin; scrollbar-color: #2A334B #0E1321; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-electric-violet selection:text-on-electric-violet">
+
+  <!-- Root App Shell: 1440x1000 Desktop Target -->
+  <div class="min-h-[1024px] flex bg-dark-surface text-dark-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="w-56 shrink-0 min-h-[1024px] bg-dark-surface-container-low border-r border-dark-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl p-gutter-lg">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-8 h-8 rounded-sm bg-electric-violet flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-4 h-4 text-on-electric-violet" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-tight">DAKH OpsGuard</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">AI Platform</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#overview" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 text-dark-primary" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+            </span>
+            <span class="w-1.5 h-1.5 rounded-full bg-electric-violet"></span>
+          </a>
+
+          <a href="#triage-queue" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Triage Queue</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 px-gutter-xs py-gutter-xs rounded-xs bg-dark-primary-container text-dark-on-primary-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">24</span>
+            </span>
+          </a>
+
+          <a href="#ai-intelligence" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors duration-state-change">
+            <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Intelligence</span>
+          </a>
+
+          <a href="#policy-library" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors duration-state-change">
+            <i data-lucide="book-open-check" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Policy Library</span>
+          </a>
+
+          <a href="#analytics" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors duration-state-change">
+            <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analytics</span>
+          </a>
+
+          <a href="#audit-history" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors duration-state-change">
+            <i data-lucide="history" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit History</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: System Status & Demo Indicator -->
+      <div class="p-gutter-lg border-t border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Triage Engine</span>
+          <span class="inline-flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container">Nominal</span>
+          </span>
+        </div>
+        <div class="px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Environment</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary">DEMO DATA</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col bg-dark-surface">
+
+      <!-- TOP NAVIGATION -->
+      <header class="h-14 shrink-0 px-gutter-xl border-b border-dark-outline-variant bg-dark-surface-container-low flex items-center justify-between gap-gutter-lg">
+        <!-- Breadcrumbs -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">DAKH OpsGuard AI</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-dark-on-surface-variant" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Operations</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-dark-on-surface-variant" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Operational Intelligence</span>
+        </nav>
+
+        <!-- Right Controls: Global Search, Notification, User Profile & Role -->
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-72 rounded-sm bg-dark-surface-container border border-dark-outline-variant focus-within:border-dark-primary transition-colors duration-state-change">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-dark-on-surface-variant ml-gutter-md shrink-0" aria-hidden="true"></i>
+            <input id="global-search-input" type="search" aria-label="Global search" placeholder="Search tickets, policies..." class="w-full bg-transparent border-0 text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0 px-gutter-sm py-1.5">
+            <button type="submit" aria-label="Submit search" class="mr-gutter-xs px-gutter-xs py-0.5 rounded-xs bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">⌘K</span>
+            </button>
+          </form>
+
+          <!-- Notification Button -->
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread alerts" class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-cyan-highlight"></span>
+          </button>
+
+          <!-- Divider -->
+          <div class="w-px h-5 bg-dark-outline-variant"></div>
+
+          <!-- User Profile + Role Indicator -->
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-full bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center border border-dark-outline-variant shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md">EV</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface leading-tight">Elena Vance</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary leading-tight">Ops Lead</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- Dashboard Header Row -->
+        <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-md">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Operational Intelligence</h1>
+              <span data-component-id="badge-status-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant">
+                <i data-lucide="database" class="w-3 h-3 text-dark-secondary" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">DEMO DATA</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              Monitor, prioritise and resolve student support requests.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-dark-on-surface-variant" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Filter Queue</span>
+            </button>
+
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-electric-violet text-on-electric-violet hover:bg-light-primary transition-colors duration-state-change cursor-pointer">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Run AI Triage</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- KPI CARDS ROW (5 Cards) -->
+        <section aria-label="Key operational metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+          <!-- KPI 1: Total Requests -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Total Requests</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-xs bg-dark-surface-container-high text-dark-secondary border border-dark-outline-variant">Demo</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">1,284</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary tabular-nums">+6.4% vs 7d</span>
+            </div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">1,142 resolved + 142 open</p>
+          </article>
+
+          <!-- KPI 2: Open Cases -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Open Cases</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-xs bg-dark-surface-container-high text-dark-secondary border border-dark-outline-variant">Demo</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">142</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">18 review</span>
+            </div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Active across 5 departments</p>
+          </article>
+
+          <!-- KPI 3: Critical Cases -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Critical Cases</span>
+              <i data-lucide="alert-octagon" class="w-4 h-4 text-on-critical-container" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-critical-container tabular-nums">7</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded-xs bg-critical-container text-on-critical-container border border-critical tabular-nums">2 &lt;1h SLA</span>
+            </div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">P1 immediate escalation</p>
+          </article>
+
+          <!-- KPI 4: SLA At Risk -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">SLA At Risk</span>
+              <i data-lucide="clock-alert" class="w-4 h-4 text-on-warning-container" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-warning-container tabular-nums">14</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded-xs bg-warning-container text-on-warning-container border border-warning tabular-nums">&lt;2h window</span>
+            </div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Approaching breach limit</p>
+          </article>
+
+          <!-- KPI 5: Resolved Cases -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Resolved Cases</span>
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-on-success-container" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-success-container tabular-nums">1,142</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-success-container tabular-nums">94.2% met</span>
+            </div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Closed within SLA (Demo)</p>
+          </article>
+        </section>
+
+        <!-- MAIN WORKSPACE GRID: TRIAGE TABLE + AI INTELLIGENCE PANEL -->
+        <section aria-label="Triage queue and AI intelligence" class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_328px] gap-gutter-lg items-stretch">
+
+          <!-- MAIN TRIAGE TABLE -->
+          <div class="flex flex-col rounded-md bg-dark-surface-container border border-dark-outline-variant overflow-hidden min-w-0">
+            <div class="px-gutter-lg py-gutter-md border-b border-dark-outline-variant bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface truncate">Main Triage Queue</h2>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-xs bg-dark-surface-container-high text-dark-secondary border border-dark-outline-variant whitespace-nowrap shrink-0">6 Sample Cases • DEMO DATA</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant whitespace-nowrap shrink-0">Select a row to inspect AI &amp; policy evidence</span>
+            </div>
+
+            <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-dark-surface-container-low border-b border-dark-outline-variant">
+                  <tr>
+                    <th scope="col" class="pl-gutter-md pr-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Ticket ID</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md min-w-[165px]">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Issue Description</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Category</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Priority</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Department</span>
+                    </th>
+                    <th scope="col" aria-sort="ascending" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">SLA</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Conf.</span>
+                    </th>
+                    <th scope="col" class="pl-gutter-sm pr-gutter-md py-gutter-md whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Status</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="triage-table-body" class="divide-y divide-dark-outline-variant">
+                  <!-- Row 1: Selected by default -->
+                  <tr data-ticket-id="OPS-4821" aria-selected="true" class="border-l-2 border-l-electric-violet bg-dark-surface-container-high hover:bg-dark-surface-container-highest transition-colors duration-state-change cursor-pointer">
+                    <td class="pl-gutter-md pr-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">OPS-4821</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-snug">Internship submission portal unavailable</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">34 students impacted • 502 upload timeout</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Platform Access</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-critical-container text-on-critical-container border border-critical">
+                        <i data-lucide="alert-octagon" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Critical</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Infrastructure Ops</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-critical-container text-on-critical-container border border-critical">
+                        <i data-lucide="clock" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">00h 42m</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <div class="flex items-center gap-gutter-xs pt-1">
+                        <div class="w-6 h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                          <div class="h-full bg-cyan-highlight rounded-full" style="width: 96%;"></div>
+                        </div>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">96%</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-primary-container text-dark-on-primary-container">
+                        <i data-lucide="user-check" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Human Review</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2 -->
+                  <tr data-ticket-id="OPS-4819" aria-selected="false" class="border-l-2 border-l-transparent bg-dark-surface-container-low hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">OPS-4819</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-snug">Project review pending</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Capstone evaluation overdue 36h</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Evaluation</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-warning-container text-on-warning-container border border-warning">
+                        <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">High</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Academic Review</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-warning-container text-on-warning-container border border-warning">
+                        <i data-lucide="clock" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">01h 35m</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <div class="flex items-center gap-gutter-sm pt-1">
+                        <div class="w-6 h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                          <div class="h-full bg-cyan-highlight rounded-full" style="width: 91%;"></div>
+                        </div>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">91%</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant">
+                        <i data-lucide="clock" class="w-3 h-3 text-dark-on-surface-variant" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Awaiting Triage</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3 -->
+                  <tr data-ticket-id="OPS-4815" aria-selected="false" class="border-l-2 border-l-transparent bg-dark-surface-container hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">OPS-4815</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-snug">Certificate information correction</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Legal name spelling mismatch on PDF</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Credentials</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container-high text-dark-on-surface border border-dark-outline">
+                        <i data-lucide="minus" class="w-3.5 h-3.5 text-dark-secondary" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Medium</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Registrar &amp; Records</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">04h 18m</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <div class="flex items-center gap-gutter-sm pt-1">
+                        <div class="w-6 h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                          <div class="h-full bg-cyan-highlight rounded-full" style="width: 94%;"></div>
+                        </div>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">94%</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-secondary-container text-dark-on-secondary-container">
+                        <i data-lucide="cpu" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Auto-Routed</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4 -->
+                  <tr data-ticket-id="OPS-4812" aria-selected="false" class="border-l-2 border-l-transparent bg-dark-surface-container-low hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">OPS-4812</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-snug">Mentor scheduling conflict</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Double-booked sprint review session</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Mentorship</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-warning-container text-on-warning-container border border-warning">
+                        <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">High</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Mentor Operations</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-warning-container text-on-warning-container border border-warning">
+                        <i data-lucide="clock" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">01h 50m</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <div class="flex items-center gap-gutter-sm pt-1">
+                        <div class="w-6 h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                          <div class="h-full bg-cyan-highlight rounded-full" style="width: 88%;"></div>
+                        </div>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">88%</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-primary-container text-dark-on-primary-container">
+                        <i data-lucide="user-check" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Human Review</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5 -->
+                  <tr data-ticket-id="OPS-4808" aria-selected="false" class="border-l-2 border-l-transparent bg-dark-surface-container hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">OPS-4808</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-snug">Learning resource access issue</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Week 6 lab dataset entitlement synced</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">LMS Content</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant">
+                        <i data-lucide="arrow-down" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Low</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Curriculum Support</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">09h 12m</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <div class="flex items-center gap-gutter-sm pt-1">
+                        <div class="w-6 h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                          <div class="h-full bg-cyan-highlight rounded-full" style="width: 97%;"></div>
+                        </div>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">97%</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-success-container text-on-success-container border border-success">
+                        <i data-lucide="check-circle-2" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Resolved</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <!-- Row 6 -->
+                  <tr data-ticket-id="OPS-4804" aria-selected="false" class="border-l-2 border-l-transparent bg-dark-surface-container-low hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">OPS-4804</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface leading-snug">Student account access problem</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Expired hardware MFA token lockout</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Identity &amp; SSO</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-critical-container text-on-critical-container border border-critical">
+                        <i data-lucide="alert-octagon" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Critical</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Identity &amp; Access</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-critical-container text-on-critical-container border border-critical">
+                        <i data-lucide="clock" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">00h 28m</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <div class="flex items-center gap-gutter-sm pt-1">
+                        <div class="w-6 h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                          <div class="h-full bg-cyan-highlight rounded-full" style="width: 93%;"></div>
+                        </div>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">93%</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-lg whitespace-nowrap align-top">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-critical-container text-on-critical-container border border-critical">
+                        <i data-lucide="siren" class="w-3 h-3" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Escalated</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- AI INTELLIGENCE PANEL -->
+          <aside data-component-id="card-action" data-component-type="card" data-component-variant="action" aria-label="AI Intelligence Panel" class="rounded-md bg-dark-surface-container border border-dark-outline flex flex-col justify-between overflow-hidden">
+            <!-- Panel Header -->
+            <div class="px-gutter-lg py-gutter-md bg-dark-surface-container-low border-b border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-6 h-6 rounded-xs bg-dark-primary-container flex items-center justify-center">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-dark-on-primary-container" aria-hidden="true"></i>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">AI Intelligence</h2>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-xs bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant">Demo</span>
+              </div>
+              <span id="ai-panel-ticket" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-xs bg-dark-primary-container text-dark-on-primary-container tabular-nums">OPS-4821</span>
+            </div>
+
+            <!-- Panel Body: Clear 4-Part Hierarchy -->
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+
+              <!-- 1. Classification & Routing -->
+              <div class="p-gutter-md rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">AI Classification</span>
+                  <span id="ai-department" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-xs bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant">Route: Infrastructure Ops</span>
+                </div>
+                <span id="ai-classification" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">P1 — Portal Outage / Submission Blocker</span>
+              </div>
+
+              <!-- 2. AI-Generated Inferences (Explicitly Separated from Policy Evidence) -->
+              <div class="p-gutter-md rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">AI-Generated Inference</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-xs bg-dark-primary-container text-dark-on-primary-container">Unverified Draft</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Risk Explanation</span>
+                  <p id="ai-risk" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface leading-relaxed">
+                    Cohort-wide internship deadline in 4h; 34 students affected by 502 gateway timeout on the submission upload endpoint.
+                  </p>
+                </div>
+                <div class="pt-gutter-sm border-t border-dark-outline-variant flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Suggested Resolution</span>
+                  <p id="ai-resolution" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface leading-relaxed">
+                    Verify upload gateway health, route traffic to fallback bucket, and issue 24h cohort deadline extension notice.
+                  </p>
+                </div>
+              </div>
+
+              <!-- 3. Policy Evidence (Synthetic Demo Policy vs Missing Evidence) -->
+              <div id="ai-policy-card" class="p-gutter-md rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Policy Evidence</span>
+                  <span id="ai-policy-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-xs bg-dark-secondary-container text-dark-on-secondary-container">Demo Policy</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                  <span id="ai-policy-doc" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface truncate">Demo_Incident_Runbook.pdf</span>
+                  <span id="ai-policy-page" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary shrink-0">p. [14] · Sec [3.2]</span>
+                </div>
+                <p id="ai-policy-note" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">
+                  Synthetic demonstration reference only — not an official policy citation.
+                </p>
+              </div>
+
+              <!-- 4. Human Review Requirement -->
+              <div id="ai-review-card" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-warning-container border border-warning">
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <i data-lucide="user-check" class="w-4 h-4 text-on-warning-container shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container whitespace-nowrap">Human Review</span>
+                </div>
+                <span id="ai-human-review" data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container truncate">Required — Cohort Impact</span>
+              </div>
+            </div>
+
+            <!-- Panel Footer: Prominent Human Approval Controls -->
+            <footer class="px-gutter-lg py-gutter-md bg-dark-surface-container-low border-t border-dark-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-electric-violet text-on-electric-violet hover:bg-light-primary transition-colors duration-state-change cursor-pointer">
+                  <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Approve &amp; Route</span>
+                </button>
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors duration-state-change cursor-pointer">
+                  <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Override</span>
+                </button>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant text-center">Operator sign-off required before routing or student notification</span>
+            </footer>
+          </aside>
+        </section>
+
+        <!-- ANALYTICS SECTION (4 Charts — Internally Consistent Demo Datasets) -->
+        <section aria-label="Operational analytics" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+
+          <!-- Chart 1: Request Volume (Sum = 1,284) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Request Volume</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">7-day total: 1,284</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">7D</span>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-xs h-28 pt-gutter-sm">
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">172</span>
+                <div class="w-full rounded-xs bg-dark-surface-container-high" style="height: 44px;"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Mon</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">194</span>
+                <div class="w-full rounded-xs bg-dark-surface-container-high" style="height: 52px;"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Tue</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">186</span>
+                <div class="w-full rounded-xs bg-dark-surface-container-high" style="height: 48px;"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Wed</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">228</span>
+                <div class="w-full rounded-xs bg-dark-primary-container" style="height: 62px;"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Thu</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">248</span>
+                <div class="w-full rounded-xs bg-electric-violet" style="height: 68px;"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Fri</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">136</span>
+                <div class="w-full rounded-xs bg-dark-surface-container-high" style="height: 34px;"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Sat</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">120</span>
+                <div class="w-full rounded-xs bg-dark-surface-container-high" style="height: 28px;"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Sun</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Peak: Fri (248)</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">DEMO DATA</span>
+            </div>
+          </article>
+
+          <!-- Chart 2: Priority Distribution (7 + 34 + 64 + 37 = 142 Open Cases) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Priority Distribution</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Active open queue</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">142</span>
+            </header>
+            <div class="flex flex-col gap-gutter-sm">
+              <!-- Stacked bar -->
+              <div class="w-full h-2.5 rounded-full bg-dark-surface-container-lowest overflow-hidden flex">
+                <div class="h-full bg-critical" style="width: 5%;"></div>
+                <div class="h-full bg-warning" style="width: 24%;"></div>
+                <div class="h-full bg-cyan-highlight" style="width: 45%;"></div>
+                <div class="h-full bg-dark-outline" style="width: 26%;"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-x-gutter-md gap-y-gutter-sm pt-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="flex items-center gap-gutter-xs">
+                    <span class="w-2 h-2 rounded-full bg-critical"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Critical</span>
+                  </span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">7</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="flex items-center gap-gutter-xs">
+                    <span class="w-2 h-2 rounded-full bg-warning"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">High</span>
+                  </span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">34</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="flex items-center gap-gutter-xs">
+                    <span class="w-2 h-2 rounded-full bg-cyan-highlight"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Medium</span>
+                  </span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">64</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="flex items-center gap-gutter-xs">
+                    <span class="w-2 h-2 rounded-full bg-dark-outline"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Low</span>
+                  </span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">37</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-dark-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">142 open cases</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary whitespace-nowrap">DEMO DATA</span>
+            </div>
+          </article>
+
+          <!-- Chart 3: Department Workload (38 + 31 + 28 + 24 + 21 = 142 Open Cases) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Department Workload</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Open cases by queue</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">142</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Infrastructure Ops</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">38</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                  <div class="h-full bg-electric-violet rounded-full" style="width: 82%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Academic Review</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">31</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                  <div class="h-full bg-cyan-highlight rounded-full" style="width: 67%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Identity &amp; Access</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">28</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                  <div class="h-full bg-dark-primary rounded-full" style="width: 60%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Registrar &amp; Records</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">24</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                  <div class="h-full bg-dark-outline rounded-full" style="width: 52%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Mentor &amp; Curriculum</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">21</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                  <div class="h-full bg-dark-outline rounded-full" style="width: 45%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">5 active queues</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">DEMO DATA</span>
+            </div>
+          </article>
+
+          <!-- Chart 4: SLA Compliance (1,076 / 1,142 resolved within target = 94.2%) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">SLA Compliance</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">1,076 / 1,142 resolved in SLA</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-success-container">Target 90%</span>
+            </header>
+            <div class="flex items-center gap-gutter-lg">
+              <!-- Restrained SVG Ring -->
+              <svg class="w-16 h-16 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#22293D" stroke-width="6"></circle>
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="9.47" transform="rotate(-90 32 32)"></circle>
+              </svg>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-success-container tabular-nums">94.2%</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Median 1h 18m response</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">+4.2% above threshold</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary whitespace-nowrap">DEMO DATA</span>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+
+      const caseDetails = {
+        'OPS-4821': {
+          classification: 'P1 — Portal Outage / Submission Blocker',
+          risk: 'Cohort-wide internship deadline in 4h; 34 students affected by 502 gateway timeout on the submission upload endpoint.',
+          department: 'Route: Infrastructure Ops',
+          policyStatus: 'Demo Policy',
+          policyMissing: false,
+          policyDoc: 'Demo_Incident_Runbook.pdf',
+          policyPage: 'p. [14] · Sec [3.2]',
+          policyNote: 'Synthetic demonstration reference only — not an official policy citation.',
+          resolution: 'Verify upload gateway health, route traffic to fallback bucket, and issue 24h cohort deadline extension notice.',
+          humanReview: 'Required — Cohort Impact'
+        },
+        'OPS-4819': {
+          classification: 'P2 — Evaluation Queue Bottleneck',
+          risk: 'Capstone project evaluation overdue by 36h; graduation clearance window closes Friday at 17:00 UTC.',
+          department: 'Route: Academic Review',
+          policyStatus: 'Demo Policy',
+          policyMissing: false,
+          policyDoc: 'Demo_Academic_SLA_Guide.pdf',
+          policyPage: 'p. [08] · Sec [2.1]',
+          policyNote: 'Synthetic demonstration reference only — not an official policy citation.',
+          resolution: 'Reassign submission to secondary faculty reviewer pool and notify student of updated 4h review SLA.',
+          humanReview: 'Recommended — SLA Watch'
+        },
+        'OPS-4815': {
+          classification: 'P3 — Credential Metadata Correction',
+          risk: 'Legal name spelling mismatch on issued completion certificate; low operational risk, high student satisfaction impact.',
+          department: 'Route: Registrar & Records',
+          policyStatus: 'Demo Policy',
+          policyMissing: false,
+          policyDoc: 'Demo_Registrar_SOP.pdf',
+          policyPage: 'p. [03] · Sec [1.4]',
+          policyNote: 'Synthetic demonstration reference only — not an official policy citation.',
+          resolution: 'Cross-check verified ID record, regenerate signed PDF credential, and revoke prior serial hash.',
+          humanReview: 'Optional — Auto-Eligible'
+        },
+        'OPS-4812': {
+          classification: 'P2 — Mentor Calendar Overlap',
+          risk: 'Double-booked 1:1 session during final project sprint; mentor timezone offset changed after DST transition.',
+          department: 'Route: Mentor & Curriculum',
+          policyStatus: 'Missing Evidence',
+          policyMissing: true,
+          policyDoc: 'No indexed policy document found',
+          policyPage: 'Page [N/A]',
+          policyNote: 'No matching policy in demo corpus — manual policy check required before action.',
+          resolution: 'Offer two alternative verified mentor slots within 24h and send automated calendar resync.',
+          humanReview: 'Required — Schedule Override'
+        },
+        'OPS-4808': {
+          classification: 'P4 — LMS Module Entitlement Sync',
+          risk: 'Single student missing read permissions for Week 6 lab dataset following cohort transfer.',
+          department: 'Route: Mentor & Curriculum',
+          policyStatus: 'Demo Policy',
+          policyMissing: false,
+          policyDoc: 'Demo_LMS_Entitlements.pdf',
+          policyPage: 'p. [19] · Sec [4.0]',
+          policyNote: 'Synthetic demonstration reference only — not an official policy citation.',
+          resolution: 'Entitlement cache refreshed automatically; confirmed active read token on LMS module #604.',
+          humanReview: 'Not Required — Resolved'
+        },
+        'OPS-4804': {
+          classification: 'P1 — Identity & MFA Lockout',
+          risk: 'Student locked out of SSO and exam proctoring portal due to expired hardware MFA token.',
+          department: 'Route: Identity & Access',
+          policyStatus: 'Missing Evidence',
+          policyMissing: true,
+          policyDoc: 'No indexed policy document found',
+          policyPage: 'Page [N/A]',
+          policyNote: 'MFA bypass policy missing from demo corpus — escalate to Identity Lead for verification.',
+          resolution: 'Verify secondary institutional email, issue 12h temporary bypass token, and prompt MFA re-enrollment.',
+          humanReview: 'Required — Identity Check'
+        }
+      };
+
+      const rows = document.querySelectorAll('#triage-table-body tr[data-ticket-id]');
+      const ticketBadge = document.getElementById('ai-panel-ticket');
+      const elClass = document.getElementById('ai-classification');
+      const elRisk = document.getElementById('ai-risk');
+      const elDept = document.getElementById('ai-department');
+      const elPolicyCard = document.getElementById('ai-policy-card');
+      const elPolicyBadge = document.getElementById('ai-policy-badge');
+      const elPolicyDoc = document.getElementById('ai-policy-doc');
+      const elPolicyPage = document.getElementById('ai-policy-page');
+      const elPolicyNote = document.getElementById('ai-policy-note');
+      const elRes = document.getElementById('ai-resolution');
+      const elReview = document.getElementById('ai-human-review');
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          const id = row.getAttribute('data-ticket-id');
+          const detail = caseDetails[id];
+          if (!detail) return;
+
+          rows.forEach((r) => {
+            r.setAttribute('aria-selected', 'false');
+            r.classList.remove('bg-dark-surface-container-high', 'border-l-2', 'border-l-electric-violet');
+          });
+          row.setAttribute('aria-selected', 'true');
+          row.classList.add('bg-dark-surface-container-high', 'border-l-2', 'border-l-electric-violet');
+
+          ticketBadge.textContent = id;
+          elClass.textContent = detail.classification;
+          elRisk.textContent = detail.risk;
+          elDept.textContent = detail.department;
+          elPolicyBadge.textContent = detail.policyStatus;
+          elPolicyDoc.textContent = detail.policyDoc;
+          elPolicyPage.textContent = detail.policyPage;
+          elPolicyNote.textContent = detail.policyNote;
+          elRes.textContent = detail.resolution;
+          elReview.textContent = detail.humanReview;
+
+          if (detail.policyMissing) {
+            elPolicyCard.classList.remove('border-dark-outline-variant');
+            elPolicyCard.classList.add('border-warning');
+            elPolicyBadge.classList.remove('bg-dark-secondary-container', 'text-dark-on-secondary-container');
+            elPolicyBadge.classList.add('bg-warning-container', 'text-on-warning-container');
+            elPolicyPage.classList.remove('text-dark-secondary');
+            elPolicyPage.classList.add('text-on-warning-container');
+          } else {
+            elPolicyCard.classList.remove('border-warning');
+            elPolicyCard.classList.add('border-dark-outline-variant');
+            elPolicyBadge.classList.remove('bg-warning-container', 'text-on-warning-container');
+            elPolicyBadge.classList.add('bg-dark-secondary-container', 'text-dark-on-secondary-container');
+            elPolicyPage.classList.remove('text-on-warning-container');
+            elPolicyPage.classList.add('text-dark-secondary');
+          }
+        });
+      });
+    });
+  </script>
+
+
+</body></html>
