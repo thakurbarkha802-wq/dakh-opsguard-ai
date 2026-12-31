@@ -109,10 +109,37 @@ def test_update_status_persists_and_logs_audit(client):
         json={"status": "Approved & Routed", "note": "Routed to backup pool"},
     )
     assert res.status_code == 200
-    assert res.json()["status"] == "Approved & Routed"
+    body1 = res.json()
+    assert body1["status"] == "Approved & Routed"
+    assert body1["alreadyApproved"] is False
+    assert "Routed to backup pool" in body1["humanReviewNote"]
 
-    audit = c.get("/api/audit-logs").json()["auditLogs"]
-    assert any(a["ticketId"] == "OPS-4819" and a["action"] == "Approved & Routed" for a in audit)
+    audit_after_first = c.get("/api/audit-logs").json()["auditLogs"]
+    first_count = sum(
+        1
+        for a in audit_after_first
+        if a["ticketId"] == "OPS-4819" and a["action"] == "Approved & Routed"
+    )
+    assert first_count == 1
+
+    # Repeated approval must be idempotent, preserve original note, and not duplicate audit log
+    res2 = c.patch(
+        "/api/tickets/OPS-4819/status",
+        json={"status": "Approved & Routed", "note": "Duplicate click note"},
+    )
+    assert res2.status_code == 200
+    body2 = res2.json()
+    assert body2["alreadyApproved"] is True
+    assert "already approved" in body2["statusMessage"].lower()
+    assert "Routed to backup pool" in body2["humanReviewNote"]
+
+    audit_after_second = c.get("/api/audit-logs").json()["auditLogs"]
+    second_count = sum(
+        1
+        for a in audit_after_second
+        if a["ticketId"] == "OPS-4819" and a["action"] == "Approved & Routed"
+    )
+    assert second_count == 1
 
 
 def test_bulk_assign_and_error_handling(client):

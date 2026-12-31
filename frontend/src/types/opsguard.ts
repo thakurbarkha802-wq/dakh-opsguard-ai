@@ -62,6 +62,8 @@ export interface Ticket {
   humanReviewNote?: string | null;
   policyRefs: PolicyReference[];
   workspaceTag: string;
+  alreadyApproved?: boolean;
+  statusMessage?: string | null;
 }
 
 export interface PolicyPage {

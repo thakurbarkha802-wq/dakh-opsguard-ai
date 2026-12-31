@@ -8,12 +8,13 @@ import {
   Search,
   Upload,
 } from 'lucide-react';
+import { apiClient } from '../api/client';
 import { useOpsGuard } from '../context/OpsGuardContext';
 import { DemoBadge, VerificationBadge } from '../components/Badges';
 import { PolicyDocument } from '../types/opsguard';
 
 export function PolicyLibraryPage() {
-  const { policies, globalSearch, addDemoPolicy } = useOpsGuard();
+  const { policies, globalSearch, addDemoPolicy, refreshAll } = useOpsGuard();
   const [selectedId, setSelectedId] = useState<string>(policies[0]?.id ?? 'DEMO-DOC-01');
   const [activeTab, setActiveTab] = useState<string>('All');
   const [searchText, setSearchText] = useState('');
@@ -26,6 +27,8 @@ export function PolicyLibraryPage() {
   const [newCategory, setNewCategory] = useState('Incident Ops');
   const [newType, setNewType] = useState<PolicyDocument['docType']>('SOP');
   const [newPassage, setNewPassage] = useState('');
+  const [uploadFile, setUploadFile] = useState<File | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   const categories = Array.from(new Set(policies.map((p) => p.category)));
   const types = Array.from(new Set(policies.map((p) => p.docType)));
@@ -58,11 +61,22 @@ export function PolicyLibraryPage() {
 
   const handleUploadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newName.trim() || !newPassage.trim()) return;
-    await addDemoPolicy(newName.trim(), newCategory, newType, newPassage.trim());
-    setNewName('');
-    setNewPassage('');
-    setShowUploadModal(false);
+    setUploadError(null);
+    try {
+      if (uploadFile) {
+        await apiClient.ingestPolicyFile(uploadFile, newCategory, newType);
+        await refreshAll();
+        setUploadFile(null);
+      } else {
+        if (!newName.trim() || !newPassage.trim()) return;
+        await addDemoPolicy(newName.trim(), newCategory, newType, newPassage.trim());
+        setNewName('');
+        setNewPassage('');
+      }
+      setShowUploadModal(false);
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : 'Policy upload failed.');
+    }
   };
 
   return (
@@ -364,19 +378,37 @@ export function PolicyLibraryPage() {
             className="w-full max-w-md rounded-md bg-dark-surface-container border border-dark-outline-variant p-5 flex flex-col gap-3.5"
           >
             <h3 className="text-base font-semibold text-dark-on-surface">
-              Add Synthetic Demo Policy
+              Ingest Policy Document (.pdf / .txt)
             </h3>
             <p className="text-xs text-dark-on-surface-variant">
-              Adds a temporary demonstration policy document to browser state (no file upload or persistence).
+              Uploaded policies are stored as Awaiting Approval and excluded from authoritative RAG answers until verified.
             </p>
-            <input
-              type="text"
-              required
-              value={newName}
-              onChange={(e) => setNewName(e.target.value)}
-              placeholder="Document filename (e.g. Demo_Exam_Policy.pdf)"
-              className="bg-dark-surface-container-low border border-dark-outline-variant rounded-sm px-3 py-2 text-xs text-dark-on-surface"
-            />
+            {uploadError && (
+              <div className="px-3 py-2 rounded-xs bg-critical-container/60 border border-critical/50 text-xs text-on-critical-container">
+                {uploadError}
+              </div>
+            )}
+            <label className="block text-[11px] text-dark-on-surface-variant">
+              Upload PDF or TXT (max 5 MB)
+              <input
+                type="file"
+                accept=".pdf,.txt"
+                onChange={(e) => setUploadFile(e.target.files?.[0] ?? null)}
+                className="mt-1 block w-full text-xs text-dark-on-surface-variant file:mr-3 file:py-1.5 file:px-3 file:rounded-xs file:border-0 file:bg-dark-surface-container-high file:text-dark-on-surface"
+              />
+            </label>
+            {!uploadFile && (
+              <>
+                <input
+                  type="text"
+                  required
+                  value={newName}
+                  onChange={(e) => setNewName(e.target.value)}
+                  placeholder="Or enter demo filename (e.g. Demo_Exam_Policy.pdf)"
+                  className="bg-dark-surface-container-low border border-dark-outline-variant rounded-sm px-3 py-2 text-xs text-dark-on-surface"
+                />
+              </>
+            )}
             <div className="grid grid-cols-2 gap-2">
               <input
                 type="text"
@@ -396,14 +428,16 @@ export function PolicyLibraryPage() {
                 <option value="Handbook">Handbook</option>
               </select>
             </div>
-            <textarea
-              required
-              rows={3}
-              value={newPassage}
-              onChange={(e) => setNewPassage(e.target.value)}
-              placeholder="Sample policy passage text..."
-              className="bg-dark-surface-container-low border border-dark-outline-variant rounded-sm p-2.5 text-xs text-dark-on-surface"
-            />
+            {!uploadFile && (
+              <textarea
+                required
+                rows={3}
+                value={newPassage}
+                onChange={(e) => setNewPassage(e.target.value)}
+                placeholder="Sample policy passage text..."
+                className="bg-dark-surface-container-low border border-dark-outline-variant rounded-sm p-2.5 text-xs text-dark-on-surface"
+              />
+            )}
             <div className="flex justify-end gap-2">
               <button
                 type="button"

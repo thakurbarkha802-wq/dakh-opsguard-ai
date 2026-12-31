@@ -78,6 +78,18 @@ class PolicyModel(Base):
     pages_json: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
 
 
+class PolicyChunkModel(Base):
+    __tablename__ = "policy_chunks"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    doc_id: Mapped[str] = mapped_column(String(32), ForeignKey("policies.id"), nullable=False, index=True)
+    doc_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    page: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    chunk_index: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    approved: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, index=True)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+
+
 class AuditLogModel(Base):
     __tablename__ = "audit_logs"
 

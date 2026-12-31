@@ -66,6 +66,8 @@ class TicketSchema(BaseModel):
     humanReviewNote: str | None = None
     policyRefs: list[PolicyReferenceSchema]
     workspaceTag: str
+    alreadyApproved: bool = False
+    statusMessage: str | None = None
 
 
 class DepartmentSchema(BaseModel):

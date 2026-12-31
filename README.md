@@ -1,44 +1,49 @@
 # DAKH OpsGuard AI
 
-Operational Intelligence, Triage Queue, AI Explainability Workspace, and Policy Library platform for student support operations.
+Operational Intelligence, Triage Queue, Explainable AI Workspace, and Policy RAG platform for student support operations.
 
-> **Note:** This repository contains a frontend + backend foundation built from Google Stitch design references using **synthetic demonstration data only**. No real DAKH company metrics, internal systems, live AI models, or database persistence are connected.
+> **Disclaimer:** Ticket records, policies, and baseline ML training data in this repository are **synthetic demonstration data**. They do not represent real DAKH company metrics, internal systems, or production ticket distributions.
 
-## Project Structure
+## Architecture
 
-```text
-dakh-opsguard-ai/
-├── frontend/                 # React + TypeScript + Vite + Tailwind CSS
-├── backend/                  # Python FastAPI foundation
-├── docs/
-│   └── stitch-references/    # Original Google Stitch HTML & PNG references
-├── sample-data/              # Synthetic demonstration JSON dataset
-├── .env.example              # Environment variable template
-├── .gitignore
-└── README.md
-```
+- **Frontend (`frontend/`):** React + TypeScript + Vite + Tailwind CSS + Recharts + Lucide React.
+- **Backend (`backend/`):** FastAPI + SQLAlchemy + SQLite (`opsguard_demo.db`) + Audit Logging.
+- **AI Intelligence Engine (`backend/app/ai/`):**
+  - **Ticket Classification:** `TfidfVectorizer` (1-2 ngrams) + `LogisticRegression` with `CalibratedClassifierCV` (only when training fold counts support calibration) and exact coefficient-based term attribution.
+  - **Priority Recommendation:** Deterministic rule + feature-scoring engine evaluating outage, lockout, deadline, and blast-radius cues with uncertainty warnings.
+  - **Department Routing:** Configurable category-to-department mapping with ambiguity alternatives; requires explicit operator approval before mutating SQLite records.
+  - **Policy RAG:** `.pdf` (`pypdf`) and `.txt` extraction, chunking with page metadata, TF-IDF cosine-similarity vector retrieval over **approved policies only** (unapproved/draft uploads are excluded from authoritative answers).
+  - **Gemini LLM Integration:** Optional backend-only `google-genai` client (`GEMINI_API_KEY`) for evidence-grounded resolution suggestions; degrades gracefully with a clear `unavailable` state when unconfigured.
 
 ## Quick Start
 
-### 1. Frontend
+### 1. Backend (FastAPI + SQLite + AI Engine)
 
-```bash
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+
+- Health endpoint: `http://localhost:8000/api/health`
+- Model & evaluation info: `http://localhost:8000/api/ai/model-info`
+- OpenAPI docs: `http://localhost:8000/docs`
+
+### 2. Frontend (Vite + React)
+
+```powershell
 cd frontend
 npm install
 npm run dev
 ```
 
-The frontend dev server runs at `http://localhost:5173`.
+- App URL: `http://localhost:5173`
 
-### 2. Backend
+### 3. Tests
 
-```bash
+```powershell
 cd backend
-python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+.\.venv\Scripts\pytest.exe -v
 ```
-
-The FastAPI server runs at `http://localhost:8000` with health check at `GET /api/health` and OpenAPI docs at `http://localhost:8000/docs`.

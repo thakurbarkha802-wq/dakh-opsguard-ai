@@ -29,4 +29,5 @@ npm-debug.log*
 *.db
 *.sqlite
 *.sqlite3
+backend/artifacts/*.joblib
 frontend/tsconfig.tsbuildinfo

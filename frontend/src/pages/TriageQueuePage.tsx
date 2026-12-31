@@ -46,6 +46,7 @@ export function TriageQueuePage() {
   const [bulkDepartment, setBulkDepartment] = useState('Infrastructure Ops');
   const [showBulkModal, setShowBulkModal] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const notify = (msg: string) => {
     setToast(msg);
@@ -576,27 +577,37 @@ export function TriageQueuePage() {
             <div className="flex items-center gap-2 pt-1">
               <button
                 type="button"
+                disabled={isSubmitting}
                 onClick={async () => {
+                  setIsSubmitting(true);
                   try {
-                    await updateTicketStatus(
+                    const updated = await updateTicketStatus(
                       selectedTicket.id,
                       'Approved & Routed',
                       `Approved from Triage Queue to ${selectedTicket.department}`,
                       'Approved & Routed'
                     );
-                    notify(`Approved & routed ${selectedTicket.id}.`);
+                    notify(updated.statusMessage ?? `Approved & routed ${selectedTicket.id}.`);
                   } catch (err) {
                     notify(err instanceof Error ? err.message : 'Failed to approve ticket.');
+                  } finally {
+                    setIsSubmitting(false);
                   }
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-electric-violet text-on-electric-violet text-xs font-medium hover:bg-electric-violet/90"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-electric-violet text-on-electric-violet text-xs font-medium hover:bg-electric-violet/90 disabled:opacity-50"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                Approve &amp; Route
+                {isSubmitting
+                  ? 'Processing...'
+                  : selectedTicket.status === 'Approved & Routed'
+                    ? 'Already Approved'
+                    : 'Approve & Route'}
               </button>
               <button
                 type="button"
+                disabled={isSubmitting}
                 onClick={async () => {
+                  setIsSubmitting(true);
                   try {
                     await updateTicketStatus(
                       selectedTicket.id,
@@ -607,9 +618,11 @@ export function TriageQueuePage() {
                     notify(`Info request logged for ${selectedTicket.id}.`);
                   } catch (err) {
                     notify(err instanceof Error ? err.message : 'Failed to request info.');
+                  } finally {
+                    setIsSubmitting(false);
                   }
                 }}
-                className="px-3.5 py-2 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-xs font-medium text-dark-on-surface hover:bg-dark-surface-container-high"
+                className="px-3.5 py-2 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-xs font-medium text-dark-on-surface hover:bg-dark-surface-container-high disabled:opacity-50"
               >
                 Request Info
               </button>

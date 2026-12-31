@@ -21,7 +21,11 @@ from app.schemas import (
 router = APIRouter(prefix="/tickets", tags=["tickets"])
 
 
-def _serialize_ticket(t: TicketModel) -> TicketSchema:
+def _serialize_ticket(
+    t: TicketModel,
+    already_approved: bool = False,
+    status_message: str | None = None,
+) -> TicketSchema:
     return TicketSchema(
         id=t.id,
         title=t.title,
@@ -54,6 +58,8 @@ def _serialize_ticket(t: TicketModel) -> TicketSchema:
         humanReviewNote=t.human_review_note,
         policyRefs=json.loads(t.policy_refs_json),
         workspaceTag=t.workspace_tag,
+        alreadyApproved=already_approved,
+        statusMessage=status_message,
     )
 
 
@@ -194,15 +200,23 @@ def update_ticket_status(
             detail=f"Ticket '{ticket_id}' not found.",
         )
 
+    if ticket.status == "Approved & Routed" and payload.status == "Approved & Routed":
+        return _serialize_ticket(
+            ticket,
+            already_approved=True,
+            status_message=f"Ticket {ticket.id} is already approved and routed.",
+        )
+
     old_status = ticket.status
     ticket.status = payload.status
-    if payload.note:
-        ticket.human_review_note = f"{payload.status} — {payload.note}"
+    cleaned_note = payload.note.strip() if payload.note else ""
+    if cleaned_note:
+        ticket.human_review_note = f"{payload.status} — {cleaned_note}"
     else:
         ticket.human_review_note = payload.status
 
     action_label = payload.action or payload.status
-    details = payload.note or f"Status updated from {old_status} to {payload.status}."
+    details = cleaned_note or f"Status updated from {old_status} to {payload.status}."
     _create_audit_log(
         db,
         ticket_id=ticket.id,
@@ -212,7 +226,15 @@ def update_ticket_status(
     )
     db.commit()
     db.refresh(ticket)
-    return _serialize_ticket(ticket)
+    return _serialize_ticket(
+        ticket,
+        already_approved=False,
+        status_message=(
+            f"Ticket {ticket.id} approved and routed."
+            if payload.status == "Approved & Routed"
+            else f"Ticket {ticket.id} updated to {payload.status}."
+        ),
+    )
 
 
 @router.post("/bulk-assign", response_model=BulkAssignResponse)

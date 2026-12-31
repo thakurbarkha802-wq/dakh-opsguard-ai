@@ -33,6 +33,7 @@ export function DashboardPage() {
   const [priorityFilter, setPriorityFilter] = useState<string>('All');
   const [showFilterBar, setShowFilterBar] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const filteredTickets = useMemo(() => {
     const q = globalSearch.trim().toLowerCase();
@@ -371,27 +372,40 @@ export function DashboardPage() {
             <div className="flex items-center gap-2 pt-1">
               <button
                 type="button"
+                disabled={isSubmitting}
                 onClick={async () => {
+                  setIsSubmitting(true);
                   try {
-                    await updateTicketStatus(
+                    const updated = await updateTicketStatus(
                       selectedTicket.id,
                       'Approved & Routed',
                       `Routed to ${selectedTicket.department}`,
                       'Approved & Routed'
                     );
-                    notify(`Approved & routed ${selectedTicket.id} to ${selectedTicket.department}.`);
+                    notify(
+                      updated.statusMessage ??
+                        `Approved & routed ${selectedTicket.id} to ${selectedTicket.department}.`
+                    );
                   } catch (err) {
                     notify(err instanceof Error ? err.message : 'Failed to update ticket.');
+                  } finally {
+                    setIsSubmitting(false);
                   }
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-electric-violet text-on-electric-violet text-xs font-medium hover:bg-electric-violet/90 transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-electric-violet text-on-electric-violet text-xs font-medium hover:bg-electric-violet/90 disabled:opacity-50 transition-colors"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                Approve &amp; Route
+                {isSubmitting
+                  ? 'Processing...'
+                  : selectedTicket.status === 'Approved & Routed'
+                    ? 'Already Approved'
+                    : 'Approve & Route'}
               </button>
               <button
                 type="button"
+                disabled={isSubmitting}
                 onClick={async () => {
+                  setIsSubmitting(true);
                   try {
                     await updateTicketStatus(
                       selectedTicket.id,
@@ -402,9 +416,11 @@ export function DashboardPage() {
                     notify(`Marked ${selectedTicket.id} as Overridden.`);
                   } catch (err) {
                     notify(err instanceof Error ? err.message : 'Failed to override ticket.');
+                  } finally {
+                    setIsSubmitting(false);
                   }
                 }}
-                className="px-3.5 py-2 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-xs font-medium text-dark-on-surface hover:bg-dark-surface-container-high transition-colors"
+                className="px-3.5 py-2 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-xs font-medium text-dark-on-surface hover:bg-dark-surface-container-high disabled:opacity-50 transition-colors"
               >
                 Override
               </button>

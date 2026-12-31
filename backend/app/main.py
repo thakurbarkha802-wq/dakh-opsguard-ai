@@ -1,9 +1,10 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.ai.classifier import classifier_service
 from app.config import get_settings
 from app.database import SessionLocal
-from app.routers import audit, health, policies, tickets
+from app.routers import ai, audit, health, policies, tickets
 from app.seed import init_db_and_seed
 
 settings = get_settings()
@@ -16,6 +17,7 @@ async def lifespan(_: FastAPI):
         init_db_and_seed(db)
     finally:
         db.close()
+    classifier_service.load_or_train()
     yield
 
 
@@ -38,6 +40,7 @@ app.include_router(health.router, prefix=settings.api_prefix)
 app.include_router(tickets.router, prefix=settings.api_prefix)
 app.include_router(policies.router, prefix=settings.api_prefix)
 app.include_router(audit.router, prefix=settings.api_prefix)
+app.include_router(ai.router, prefix=settings.api_prefix)
 
 
 @app.get("/")

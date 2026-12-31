@@ -1,5 +1,6 @@
 import json
 from sqlalchemy.orm import Session
+from app.ai.rag import index_policy_pages
 from app.database import Base, engine
 from app.models import AuditLogModel, DepartmentModel, PolicyModel, TicketModel
 
@@ -511,6 +512,21 @@ def init_db_and_seed(db: Session, create_tables: bool = True) -> None:
                     pages_json=json.dumps(p["pages"]),
                 )
             )
+        db.flush()
+        page_tuples = [
+            (
+                pg["pageNumber"],
+                f"{pg['beforeText']} {pg['highlightedPassage']} {pg['afterText']}",
+            )
+            for pg in p["pages"]
+        ]
+        index_policy_pages(
+            db,
+            doc_id=p["id"],
+            doc_name=p["name"],
+            pages=page_tuples,
+            approved=(p["verification"] == "Verified"),
+        )
 
     for a in SEED_AUDIT_LOGS:
         if not db.query(AuditLogModel).filter_by(id=a["id"]).first():

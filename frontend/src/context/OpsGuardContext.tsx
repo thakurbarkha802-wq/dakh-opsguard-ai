@@ -17,7 +17,7 @@ interface OpsGuardContextValue {
     status: TicketStatus,
     note?: string,
     actionLabel?: string
-  ) => Promise<void>;
+  ) => Promise<Ticket>;
   updateTicketPriority: (ticketId: string, priority: Priority, note?: string) => Promise<void>;
   assignTicketDepartment: (ticketId: string, department: string, note?: string) => Promise<void>;
   bulkAssignDepartment: (ticketIds: string[], department: string) => Promise<void>;
@@ -83,10 +83,13 @@ export function OpsGuardProvider({ children }: { children: React.ReactNode }) {
     status: TicketStatus,
     note?: string,
     actionLabel?: string
-  ) => {
+  ): Promise<Ticket> => {
     const updated = await apiClient.updateStatus(ticketId, status, note, actionLabel);
     replaceTicket(updated);
-    await refreshAuditLogs();
+    if (!updated.alreadyApproved) {
+      await refreshAuditLogs();
+    }
+    return updated;
   };
 
   const updateTicketPriority = async (ticketId: string, priority: Priority, note?: string) => {
